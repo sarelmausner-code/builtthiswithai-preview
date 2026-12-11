@@ -8,8 +8,18 @@ const count = document.getElementById("count");
 const empty = document.getElementById("empty");
 const chips = [...document.querySelectorAll("[data-filter-category]")];
 const form = document.getElementById("filters");
+const modelRules = JSON.parse(document.getElementById("model-rules").textContent);
 
 let category = "";
+
+function matchesModel(models, selected) {
+  if (!selected) return true;
+  if (selected === "אחר") {
+    const covered = new Set(Object.entries(modelRules).filter(([key]) => key !== "אחר").flatMap(([, aliases]) => aliases));
+    return !models.some((item) => covered.has(item));
+  }
+  return (modelRules[selected] || [selected]).some((alias) => models.includes(alias));
+}
 
 function apply() {
   const needle = query.value.trim().toLowerCase();
@@ -20,7 +30,7 @@ function apply() {
     const ok =
       (!needle || haystack.includes(needle)) &&
       (!category || card.dataset.category === category) &&
-      (!model.value || models.includes(model.value)) &&
+      matchesModel(models, model.value) &&
       (!difficulty.value || card.dataset.difficulty === difficulty.value) &&
       (!time.value || card.dataset.time === time.value);
     card.hidden = !ok;

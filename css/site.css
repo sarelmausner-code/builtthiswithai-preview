@@ -279,6 +279,13 @@ textarea { min-height: 140px; resize: vertical; }
   margin: 0 0 1.1rem;
   overflow-wrap: anywhere;
 }
+.callout.emphasis {
+  border: 2px solid var(--ink);
+  background: #f3f3f3;
+  padding: 1rem 1.05rem;
+}
+.callout.emphasis h3 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+.callout.emphasis p { margin: 0; }
 .source-links { font-weight: 700; }
 .replication { margin-top: 1.5rem; padding-top: 0.4rem; border-top: 1px solid var(--line); }
 .replication-bar { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; align-items: end; }
