@@ -20,7 +20,7 @@ screenshot_labels:
 credit_mode: "full_name"
 creator_name: "שראל מאוסנר"
 verification_status: "לא נבדק"
-verification_note: "טיוטה גנרית. לא הורץ שחזור."
+verification_note: "טיוטה גנרית. את הקובץ לא הרצנו כאן."
 draft: true
 placeholder_note: "טיוטה גנרית. החליפו את הקובץ בפלט של פרומפט השיתוף, ושמרו על השם houseplant-manager.md כדי שהכתובת לא תישבר."
 order: 5

@@ -19,7 +19,7 @@ screenshot_labels:
   - "איור להמחשה"
 credit_mode: "pending"
 verification_status: "לא נבדק"
-verification_note: "טיוטה גנרית. הקרדיט ממתין לאישור, ולא הורץ שחזור."
+verification_note: "טיוטה גנרית. הקרדיט ממתין לאישור, ואת הקובץ לא הרצנו כאן."
 draft: true
 placeholder_note: "טיוטה גנרית. הקרדיט ממתין לאישור היוצר/ת ולא יוצג עד אז. החליפו את הקובץ בפלט של פרומפט השיתוף ושמרו על השם recipe-interview.md."
 order: 7

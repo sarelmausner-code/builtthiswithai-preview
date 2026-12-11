@@ -151,7 +151,7 @@ export function validateSubmission({ card, body, screenshots, consent }) {
   if (!difficulties.includes(card.difficulty)) errors.push("צריך לבחור רמת קושי");
   if (!buildTimes.includes(card.build_time)) errors.push("צריך לבחור זמן בנייה");
   if (!card.needs_paid_services) errors.push("חסר אם נדרש שירות בתשלום");
-  if (!String(body || "").trim()) errors.push("חסר גוף קובץ השחזור");
+  if (!String(body || "").trim()) errors.push("חסר גוף קובץ הפרומפט");
   if (!["anonymous", "display_name", "full_name"].includes(card.credit_mode)) {
     errors.push("צריך לבחור איך להופיע בקרדיט");
   }

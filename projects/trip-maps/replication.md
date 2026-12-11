@@ -25,7 +25,7 @@ screenshot_labels:
 credit_mode: "full_name"
 creator_name: "שראל מאוסנר"
 verification_status: "לא נבדק"
-verification_note: "לא הורץ שחזור. הסטטוס יתעדכן רק אחרי בדיקה."
+verification_note: "את הקובץ לא הרצנו כאן. הסטטוס יתעדכן רק אחרי בדיקה."
 order: 2
 ---
 

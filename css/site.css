@@ -218,6 +218,18 @@ textarea { min-height: 140px; resize: vertical; }
   margin-bottom: 2.5rem;
   padding: 1.8rem 1.6rem 2.6rem;
 }
+.project { margin-bottom: 1rem; }
+.share-teaser {
+  background: #fff;
+  margin-bottom: 2.5rem;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.share-teaser p { margin: 0; font-weight: 700; font-size: 1.15rem; max-width: 36rem; }
 .page-head { margin-bottom: 1.2rem; }
 .prose section { margin: 1.5rem 0; }
 .prose li { margin: 0.35rem 0; }

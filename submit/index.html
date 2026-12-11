@@ -126,7 +126,7 @@ secrets removed (yes/no), personal data removed (yes/no), card in Hebrew (yes/no
       </li>
       <li>
         <h2>מריצים אותו בכלי ה-AI</h2>
-        <p>בתוך הפרויקט עצמו, בכלי שבו הוא נבנה. מבקשים את הקובץ האחד שהפרומפט מגדיר: Markdown עם חלק עליון (YAML) ומתחתיו הוראות שחזור.</p>
+        <p>בתוך הפרויקט עצמו, בכלי שבו הוא נבנה. מבקשים את הקובץ האחד שהפרומפט מגדיר: חלק עליון בעברית, ומתחתיו קובץ פרומפט שתריצו אצלכם.</p>
       </li>
       <li>
         <h2>מדביקים, משלימים ומאשרים</h2>
@@ -157,7 +157,7 @@ secrets removed (yes/no), personal data removed (yes/no), card in Hebrew (yes/no
                 <label>זמן<select id="f-time"><option value="עד שעה">עד שעה</option><option value="כמה שעות">כמה שעות</option><option value="יום ויותר">יום ויותר</option></select></label>
               </div>
               <label>שירות בתשלום<input id="f-paid"></label>
-              <label>קובץ השחזור, בלי החלק העליון<textarea id="f-body" rows="10" dir="ltr" lang="en"></textarea></label>
+              <label>קובץ פרומפט, בלי החלק העליון<textarea id="f-body" rows="10" dir="ltr" lang="en"></textarea></label>
               <fieldset>
                 <legend>צילומי מסך</legend>
                 <p class="fine">עד 4 תמונות. הן נשארות במכשיר ולא נשלחות לשרת. בלי פרטים אישיים ובלי מפתחות על המסך.</p>
@@ -198,7 +198,7 @@ secrets removed (yes/no), personal data removed (yes/no), card in Hebrew (yes/no
               <fieldset>
                 <legend>אישור</legend>
                 <label class="check"><input id="c-own" type="checkbox"><span>הפרויקט שלי, או שיש לי רשות להגיש אותו.</span></label>
-                <label class="check"><input id="c-pub" type="checkbox"><span>אני מאשר/ת לפרסם את הכרטיס ואת קובץ השחזור, עם הקרדיט שבחרתי.</span></label>
+                <label class="check"><input id="c-pub" type="checkbox"><span>אני מאשר/ת לפרסם את הכרטיס ואת קובץ הפרומפט, עם הקרדיט שבחרתי.</span></label>
                 <label class="check"><input id="c-clean" type="checkbox"><span>הקובץ נקי ממפתחות, מסיסמאות ומפרטים אישיים שלא ביקשתי להציג.</span></label>
               </fieldset>
               <ul id="missing" class="warnings"></ul>
@@ -217,7 +217,7 @@ secrets removed (yes/no), personal data removed (yes/no), card in Hebrew (yes/no
           <div class="result-actions">
             <button type="button" class="btn btn-small" id="copy-payload">העתקת המטען</button>
             <button type="button" class="btn secondary btn-small" id="download-json">הורדת JSON</button>
-            <button type="button" class="btn secondary btn-small" id="download-md">הורדת קובץ השחזור</button>
+            <button type="button" class="btn secondary btn-small" id="download-md">הורדת קובץ פרומפט</button>
             <a class="btn secondary btn-small" id="open-form" href="https://docs.google.com/forms/d/e/PLACEHOLDER_GOOGLE_FORM_ID/viewform" rel="noopener noreferrer" target="_blank">פתיחת הטופס (ממתין)</a>
             <a class="btn secondary btn-small" id="open-mail" href="#">פתיחת מייל עם תקציר</a>
           </div>
