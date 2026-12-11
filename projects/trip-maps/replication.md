@@ -1,10 +1,30 @@
-> **קובץ פרומפט שתריצו אצלכם:** הדביקו את כל הקובץ הזה בצ'אט של כלי ה-AI שלכם (Claude, ChatGPT, Gemini, Grok או Cursor), ובסוף ההודעה הוסיפו את בלוק המקומות שלכם (הפורמט בסעיף 7). תקבלו קובץ HTML אחד עם מפת טיול אינטראקטיבית, שנפתחת בטלפון ובמחשב. בלי מפתחות API ובלי תשלום. הקובץ באנגלית כי כך ה-AI בונה ממנו הכי טוב.
+> **קובץ פרומפט שתריצו אצלכם:** הדביקו את כל הקובץ הזה בצ'אט של כלי ה-AI שלכם (Claude, ChatGPT, Gemini, Grok או Cursor). אם כבר יש לכם רשימת מקומות, אפשר למלא אותה בתבנית שבסוף הקובץ, או פשוט לכתוב אותה בחופשיות. אם לא תכתבו כלום, ה-AI ישאל אתכם לאן אתם נוסעים ואילו מקומות לשים על המפה. תקבלו קובץ HTML אחד עם מפת טיול אינטראקטיבית, בלי מפתחות API ובלי תשלום.
 
 # Trip map: build a single-file interactive map with a synced place list
 
 ## 1. Goal and expected result
 
-**Your role.** You are a senior front-end engineer. This whole message is your specification. Do not summarize it, do not discuss it, and do not ask clarifying questions. Build what it describes from the user's block named `=== MY TRIP ===` at the end of the message. The only allowed question: if that block is missing or still has the placeholder text, ask the user once to paste their places in the format of section 7, and stop.
+**Your role.** You are a senior front-end engineer. This whole message is your specification. Do not summarize it and do not discuss it. Build what it describes from the user's trip places.
+
+**Where the places come from.** The user may give the places in any of these ways, and all are equally valid:
+- the `=== MY TRIP ===` template at the end of this message, filled in;
+- a free-form message: a list, a paragraph, place names only, links, a mix of languages;
+- a later message, after you asked for the places.
+
+**If there are no places yet (FIRST RULE, overrides everything else).** If the template at the end is missing, empty, or still contains only its placeholders, and the message has no places anywhere else, then:
+- Do NOT build anything, do NOT output code, and do NOT show the template, the pipe format (`|`), or any format instructions.
+- Reply briefly and warmly in the user's language (Hebrew if the hint or the user writes Hebrew; otherwise the language the user writes in), at most 4 short lines, asking in plain words:
+  1. where they are travelling,
+  2. which places they want on the map (in any form: a list, a paragraph, links, or just names),
+  3. optionally, which day or category each place belongs to.
+  Say they can just write naturally. Example reply in Hebrew: "בשמחה! לאן אתם נוסעים, ואילו מקומות לשים על המפה? אפשר לכתוב רשימה, פסקה, קישורים או רק שמות, ואפשר לציין ימים או סוג מקום אם בא לכם. פשוט כתבו בחופשיות." Then stop and wait for the answer.
+
+**When the user answers in free form.** Parse the answer into the place list yourself:
+- one entry per place the user mentioned; keep their order and do not add, drop, merge or rename places;
+- infer the city from the destination, the category from the wording (for example "לאכול" = Food, "גלידה" = Food/Dessert, a museum = Culture), and the day only where the user says it ("ביום השני" = Day 2); otherwise leave the day empty (the page then uses "Anytime", or one group if no place has a day);
+- a vague wish such as "good ice cream near the Pantheon" is still one place: use the area as the location and put the wish in the note; do not invent a specific shop unless the user named one;
+- if the destination is unclear or no place can be identified, ask one short plain question, nothing else.
+Then, in one or two short sentences in the user's language, confirm what you understood (destination and number of places) and say that no personal details are needed. Then build the page according to this specification. Never require or ask for the pipe format. A filled template works exactly as before.
 
 **Deliverable.** ONE file, `index.html`, that a person can open on an iPhone in Safari and on a desktop browser. It shows an interactive map of the user's trip places:
 
@@ -94,7 +114,7 @@ window.PLACES = PLACES;                       // required (used by automated tes
 
 Follow these steps in order. Do all of it in one reply.
 
-**Step 1. Read and normalize the input.** Parse the `=== MY TRIP ===` block (format in section 7). Keep every place the user listed, in their order, and do not add, drop, merge, or rename places. If a field is missing:
+**Step 1. Read and normalize the input.** Parse the places from the filled template at the end of this message, or from the user's free-form message (see "Your role" in section 1). Keep every place the user listed, in their order, and do not add, drop, merge, or rename places. If a field is missing:
 - no day: put the place in the day "Anytime" (key `any`), shown last;
 - no category: choose one of 3 to 7 sensible categories (for example Sights, Food, Shopping, Culture, Nightlife, Nature, Other) and apply the same set across all places;
 - no address: leave `address` empty. The Google link then uses name plus city.
@@ -279,7 +299,7 @@ Return the complete file. Never write "…", "rest of the code here", or "same a
 
 ## 7. Configuration and placeholders
 
-The user's input goes in a block named `=== MY TRIP ===` at the END of the message. Format:
+The optional template at the END of this message. The user may fill it in, or ignore it and write the places freely. It is never required. Format:
 
 ~~~
 === MY TRIP ===
@@ -319,6 +339,10 @@ There is no API key in this project. Do not add one.
 ## 8. Acceptance tests
 
 ### 8.1 Self-check list (run it before you answer; fix and re-check anything that fails)
+
+Input handling:
+0a. If no places were given (template missing, empty or only placeholders), the reply is a short warm question in the user's language, at most 4 lines, with no code, no template and no pipe format.
+0b. If the places were given in free form, every place the user mentioned is on the map, in their order, with city, category and day inferred only where obvious, and the reply never asks for the pipe format.
 
 Count and data:
 1. The number of markers equals the number of places the user listed, and no place was added, dropped, merged or renamed.
@@ -402,3 +426,20 @@ Layout:
 - [ ] Photos are only the user's own or Wikipedia/Wikimedia images with a credit link.
 - [ ] Third-party material is linked, not copied.
 - [ ] The page has `noindex` and the user knows that anyone with the link can see it.
+
+---
+
+## התבנית שלכם (לא חובה)
+
+> **כאן אפשר לכתוב את המקומות שלכם.** אפשר גם פשוט לכתוב אותם בחופשיות, בלי תבנית. אם לא תכתבו כלום, ה-AI ישאל אתכם.
+
+~~~
+=== MY TRIP ===
+Trip title: [שם הטיול]
+Dates (optional): [תאריכים]
+Language: [Hebrew / English / auto]
+Theme (optional): [למשל: בהיר ושמשי]
+Places (one per line):
+[שם המקום] | [עיר] | [כתובת, לא חובה] | [יום, לא חובה] | [קטגוריה, לא חובה] | [הערה, לא חובה]
+[שם המקום] | [עיר] | [כתובת, לא חובה] | [יום, לא חובה] | [קטגוריה, לא חובה] | [הערה, לא חובה]
+~~~
