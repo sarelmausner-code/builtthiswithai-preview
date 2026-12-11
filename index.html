@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#ececec">
+  <meta name="description" content="⁦Built This With AI⁩: פרויקטים שנבנו עם AI, עם קובץ שחזור כדי לבנות אותם מחדש.">
+  <title>⁦Built This With AI⁩</title>
+  <link rel="icon" href="/builtthiswithai-preview/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/builtthiswithai-preview/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">דילוג לתוכן</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="/builtthiswithai-preview/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l2.4 8.3L27 14.2l-8.6 2.4L16 25.5l-2.4-8.9L5 14.2l8.6-2.4z"/></svg>
+        <span><bdi class="brand-name" dir="ltr" lang="en">Built This With AI</bdi></span>
+      </a>
+      <nav class="nav" aria-label="ראשי"><a href="/builtthiswithai-preview/" aria-current="page">דף הבית</a><a href="/builtthiswithai-preview/about/">אודות</a><a href="/builtthiswithai-preview/privacy/">פרטיות</a></nav>
+      <a class="btn btn-small" href="/builtthiswithai-preview/submit/">הגישו פרויקט</a>
+    </div>
+  </header>
+  <main id="main"><section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">כל כרטיס אפשר לבנות מחדש</p>
+      <h1><bdi class="brand-name" dir="ltr" lang="en">Built This With AI</bdi></h1>
+      <p class="lede">דברים שימושיים שאנשים בנו עם AI, עם קובץ שחזור כדי שתוכלו לבנות אותם בעצמכם.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/builtthiswithai-preview/submit/">הגישו פרויקט</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap library" id="library">
+    <div class="section-head">
+      <h2>פרויקטים</h2>
+      <p id="count">7 באוסף, מתוכם 3 טיוטות שמחכות לקובץ האמיתי.</p>
+    </div>
+    <form class="filters" id="filters">
+      <label class="search-field"><span>חיפוש</span><input id="q" type="search" placeholder="שם, בעיה, כלי או יוצר" enterkeyhint="search" autocomplete="off"></label>
+      <div class="chips" role="group" aria-label="סינון לפי קטגוריה"><button type="button" class="chip" data-filter-category="" aria-pressed="true">הכל</button><button type="button" class="chip" data-filter-category="פרודוקטיביות" aria-pressed="false">פרודוקטיביות</button><button type="button" class="chip" data-filter-category="בית ומשפחה" aria-pressed="false">בית ומשפחה</button><button type="button" class="chip" data-filter-category="יצירה ומדיה" aria-pressed="false">יצירה ומדיה</button><button type="button" class="chip" data-filter-category="לימודים" aria-pressed="false">לימודים</button><button type="button" class="chip" data-filter-category="כיף ומשחקים" aria-pressed="false">כיף ומשחקים</button></div>
+      <div class="selects">
+        <label>מודל<select id="model"><option value="">כל המודלים</option><option value="לא תועד">לא תועד</option><option value="מודל יצירת תמונות">מודל יצירת תמונות</option><option value="Claude">Claude</option><option value="Gemini">Gemini</option><option value="GPT">GPT</option><option value="LLM תואם">LLM תואם</option><option value="OpenAI">OpenAI</option></select></label>
+        <label>קושי<select id="difficulty"><option value="">כל הרמות</option><option value="קל">קל</option><option value="בינוני">בינוני</option><option value="מתקדם">מתקדם</option></select></label>
+        <label>זמן<select id="time"><option value="">כל הזמנים</option><option value="עד שעה">עד שעה</option><option value="כמה שעות">כמה שעות</option><option value="יום ויותר">יום ויותר</option></select></label>
+      </div>
+    </form>
+    <p id="empty" class="empty" hidden>אין פרויקטים שמתאימים לחיפוש.</p>
+    <div class="list" id="grid">
+      <article class="card" data-category="יצירה ומדיה" data-difficulty="מתקדם" data-time="יום ויותר" data-models="[&quot;מודל יצירת תמונות&quot;]" data-text="דמות קבועה בכל תמונה משחזרים סצנה מתמונת השראה עם אותה דמות, ואז בודקים ידיים, עיניים וגוף. בונים תמונה חדשה לפי קומפוזיציה של תמונת השראה, עם דמות שחוזרת על עצמה. קודם יצירת בסיס, אחר כך נעילת זהות או החלפת פנים, ולבסוף בדיקה: מספר ידיים, צבע עיניים, ונאמנות לגוף. אפשר להכין תמונה כל יום בשעה קבועה, אבל שום דבר לא נשלח בלי אישור אנושי. האיורים בכרטיס הזה אינם אדם אמיתי, והמודל המדויק לא פורסם כאן. מודלי תמונות משנים פנים, צבע עיניים וגוף בין יצירה ליצירה, ולפעמים מציירים ידיים שגויות. בלי תהליך קבוע אי אפשר להחזיק דמות אחת לאורך סדרה. מודל יצירת תמונות תמונת השראה נעילת זהות רשימת בדיקה שראל מאוסנר">
+    <a class="card-link" href="/builtthiswithai-preview/projects/character-images/">
+      <img src="/builtthiswithai-preview/images/character-pipeline.png" alt="איור להמחשה. שלושה שלבים: השראה, יצירת בסיס, ואותה דמות" width="440" height="296">
+      <div class="card-body">
+        
+        <h2>דמות קבועה בכל תמונה</h2>
+        <p>משחזרים סצנה מתמונת השראה עם אותה דמות, ואז בודקים ידיים, עיניים וגוף.</p>
+      </div>
+    </a>
+  </article>
+<article class="card" data-category="כיף ומשחקים" data-difficulty="בינוני" data-time="כמה שעות" data-models="[&quot;לא תועד&quot;]" data-text="מפות טיול עם רשימת מקומות קישור אחד לטיול: רשימת מקומות בצד, וכל מקום נפתח בכרטיס האמיתי במפות. עמוד ווב אחד לטיול. במסך רחב רשימת המקומות יושבת בצד, ובחירה של מקום מראה כפתור שנפתח אל הכרטיס האמיתי שלו ב-google maps. בטלפון הרשימה באה קודם, עם אותו קישור גדול. הנתונים בכרטיס הם דוגמה של מקומות ציבוריים, לא מסלול פרטי. המודל ששימש לבנייה המקורית לא פורסם. רשימת מקומות במסמך לא נפתחת למפה, ומפה בלי רשימה קשה לסרוק. צריך קישור אחד שאפשר לשלוח, ושכל מקום בו נפתח אל המקום עצמו ולא אל חיפוש מעורפל. לא תועד אתר סטטי google maps שראל מאוסנר">
+    <a class="card-link" href="/builtthiswithai-preview/projects/trip-maps/">
+      <img src="/builtthiswithai-preview/images/trip-desktop.png" alt="איור להמחשה. במסך רחב הרשימה בצד, והמקום הנבחר נפתח במפות" width="440" height="296">
+      <div class="card-body">
+        
+        <h2>מפות טיול עם רשימת מקומות</h2>
+        <p>קישור אחד לטיול: רשימת מקומות בצד, וכל מקום נפתח בכרטיס האמיתי במפות.</p>
+      </div>
+    </a>
+  </article>
+<article class="card" data-category="פרודוקטיביות" data-difficulty="מתקדם" data-time="יום ויותר" data-models="[&quot;Gemini&quot;,&quot;GPT&quot;,&quot;Claude&quot;]" data-text="מצילום מסך לקוד מעלים צילום של ממשק ומקבלים קוד ב-html, ב-react או ב-vue. כלי קוד פתוח של abi raja. לפי ה-readme הציבורי, מזינים צילום מסך, מוקאפ, עיצוב מפיגמה או הקלטת מסך, ומקבלים קוד. ב-11.12.2026 המאגר הציג 81,749 כוכבים ורישיון mit. הריצה המקומית שמתוארת שם היא שרת fastapi וחזית react. יש גם אתר מתארח. לא הרצנו את הכלי, ואין כאן צילום מסך של המוצר. לבנות מחדש ממשק קיים ידנית לוקח זמן. הכלי, לפי התיאור של היוצר, מקצר את הדרך מצילום לקוד שאפשר לערוך. gemini gpt claude fastapi react vite replicate abi raja">
+    <a class="card-link" href="/builtthiswithai-preview/projects/screenshot-to-code/">
+      <img src="/builtthiswithai-preview/images/placeholder-screenshot-to-code.png" alt="אין צילום מסך של המוצר. אין צילום מסך של המוצר. הקישור למאגר נמצא בכרטיס." width="440" height="296">
+      <div class="card-body">
+        
+        <h2>מצילום מסך לקוד</h2>
+        <p>מעלים צילום של ממשק ומקבלים קוד ב-HTML, ב-React או ב-Vue.</p>
+      </div>
+    </a>
+  </article>
+<article class="card" data-category="לימודים" data-difficulty="מתקדם" data-time="כמה שעות" data-models="[&quot;OpenAI&quot;,&quot;LLM תואם&quot;]" data-text="סוכן מחקר עם מקורות שואלים שאלה ומקבלים דוח עם מקורות, מהרשת או ממסמכים מקומיים. פרויקט קוד פתוח של assaf elovic. הסוכן, לפי התיאור הציבורי, מפרק שאלה לתת-שאלות, אוסף מקורות מהרשת או ממסמכים, ומחבר דוח עם ציטוטים. ב-11.12.2026 המאגר הציג 31,147 כוכבים ורישיון apache 2.0. לא הרצנו אותו, ואין כאן צילום מסך של המוצר. מחקר ידני לוקח זמן, ומודל בלי מקורות עלול להמציא. הכלי, לפי היוצר, אוסף הרבה מקורות ומצרף אותם לדוח שאפשר לבדוק. openai llm תואם tavily python fastapi assaf elovic">
+    <a class="card-link" href="/builtthiswithai-preview/projects/gpt-researcher/">
+      <img src="/builtthiswithai-preview/images/placeholder-gpt-researcher.png" alt="אין צילום מסך של המוצר. אין צילום מסך של המוצר. הקישור למאגר נמצא בכרטיס." width="440" height="296">
+      <div class="card-body">
+        
+        <h2>סוכן מחקר עם מקורות</h2>
+        <p>שואלים שאלה ומקבלים דוח עם מקורות, מהרשת או ממסמכים מקומיים.</p>
+      </div>
+    </a>
+  </article>
+<article class="card is-draft" data-category="בית ומשפחה" data-difficulty="בינוני" data-time="כמה שעות" data-models="[&quot;Claude&quot;]" data-text="מנהל צמחי הבית מעקב אחרי השקיה וטיפול בצמחי הבית, במקום לזכור הכול בראש. טיוטה. אפליקציה שנבנתה עם claude לניהול צמחי בית: אילו צמחים יש, מתי להשקות, וכמה אור וטיפול כל אחד צריך. השדות כאן גנריים. הם יוחלפו כשמריצים את פרומפט השיתוף על הפרויקט ומחליפים את הקובץ הזה. בלי מעקב קל לשכוח איזה צמח הושקה, וחלק מהצמחים מתייבשים בזמן שאחרים מקבלים יותר מדי מים. claude claude שראל מאוסנר">
+    <a class="card-link" href="/builtthiswithai-preview/projects/houseplant-manager/">
+      <img src="/builtthiswithai-preview/images/houseplant.png" alt="איור להמחשה. לוח השקיה לדוגמה, בלי צמחים אמיתיים מהבית" width="440" height="296">
+      <div class="card-body">
+        <p class="kicker">טיוטה</p>
+        <h2>מנהל צמחי הבית</h2>
+        <p>מעקב אחרי השקיה וטיפול בצמחי הבית, במקום לזכור הכול בראש.</p>
+      </div>
+    </a>
+  </article>
+<article class="card is-draft" data-category="בית ומשפחה" data-difficulty="בינוני" data-time="כמה שעות" data-models="[&quot;לא תועד&quot;]" data-text="יומן אימונים לשניים מעקב אחרי אימונים של שני מתאמנים: מה בוצע, באיזה משקל, ומתי. טיוטה. אפליקציית ווב ליומן אימונים של שני אנשים. רושמים תרגיל, משקל וחזרות, ורואים מה היה באימון הקודם. אין כאן שמות. הטקסט הגנרי יוחלף בקובץ שפרומפט השיתוף יפיק. כששני אנשים מתאמנים, קל לשכוח מה כל אחד הרים בפעם הקודמת, ומחברת בתיק לא תמיד בהישג יד. לא תועד אפליקציית ווב ממתין לאישור הקרדיט">
+    <a class="card-link" href="/builtthiswithai-preview/projects/gym-together/">
+      <img src="/builtthiswithai-preview/images/gym.png" alt="איור להמחשה. יומן לדוגמה עם אדם א׳ ואדם ב׳, בלי שמות" width="440" height="296">
+      <div class="card-body">
+        <p class="kicker">טיוטה</p>
+        <h2>יומן אימונים לשניים</h2>
+        <p>מעקב אחרי אימונים של שני מתאמנים: מה בוצע, באיזה משקל, ומתי.</p>
+      </div>
+    </a>
+  </article>
+<article class="card is-draft" data-category="בית ומשפחה" data-difficulty="בינוני" data-time="כמה שעות" data-models="[&quot;לא תועד&quot;]" data-text="מתכונים מתוך שיחה אתר מתכונים קריא, שבו כל מנה נאספת משיחה עם מי שבשל אותה. טיוטה. אתר שאוסף מתכונים בשפה פשוטה וגדולה. במקום להעתיק מתכון מוכן, שואלים את מי שבשל: אילו מצרכים, מה הסדר, ואיך יודעים שזה מוכן. אין כאן שמות. הטקסט יוחלף בקובץ שפרומפט השיתוף יפיק. מתכונים ברשת מתחילים בסיפור ארוך, וקשה לקרוא אותם מול הסיר. חסר מקום שאוסף את הידע ממי שבאמת בישל, בשפה נגישה. לא תועד אתר ממתין לאישור הקרדיט">
+    <a class="card-link" href="/builtthiswithai-preview/projects/recipe-interview/">
+      <img src="/builtthiswithai-preview/images/recipe.png" alt="איור להמחשה. מתכון לדוגמה באותיות גדולות, עם שאלה מתוך שיחה" width="440" height="296">
+      <div class="card-body">
+        <p class="kicker">טיוטה</p>
+        <h2>מתכונים מתוך שיחה</h2>
+        <p>אתר מתכונים קריא, שבו כל מנה נאספת משיחה עם מי שבשל אותה.</p>
+      </div>
+    </a>
+  </article>
+    </div>
+    <div class="bottom-cta">
+      <p>בניתם משהו עם AI? הפרומפט עושה כמעט את כל עבודת הכרטיס.</p>
+      <a class="btn" href="/builtthiswithai-preview/submit/">הגישו פרויקט</a>
+    </div>
+  </section></main>
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p><bdi class="brand-name" dir="ltr" lang="en">Built This With AI</bdi> · אתר בהקמה, לא פתוח לאינדוקס</p>
+      <nav aria-label="תחתית"><a href="/builtthiswithai-preview/" aria-current="page">דף הבית</a><a href="/builtthiswithai-preview/about/">אודות</a><a href="/builtthiswithai-preview/privacy/">פרטיות</a><a href="/builtthiswithai-preview/submit/">הגשה</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="/builtthiswithai-preview/js/home.js"></script>
+</body>
+</html>

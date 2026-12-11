@@ -1,0 +1,139 @@
+[
+  {
+    "slug": "character-images",
+    "name": "דמות קבועה בכל תמונה",
+    "one_liner": "משחזרים סצנה מתמונת השראה עם אותה דמות, ואז בודקים ידיים, עיניים וגוף.",
+    "category": "יצירה ומדיה",
+    "models": [
+      "מודל יצירת תמונות"
+    ],
+    "tools": [
+      "תמונת השראה",
+      "נעילת זהות",
+      "רשימת בדיקה"
+    ],
+    "difficulty": "מתקדם",
+    "build_time": "יום ויותר",
+    "verification_status": "לא נבדק",
+    "credit_mode": "full_name",
+    "draft": false,
+    "path": "/builtthiswithai-preview/projects/character-images/"
+  },
+  {
+    "slug": "trip-maps",
+    "name": "מפות טיול עם רשימת מקומות",
+    "one_liner": "קישור אחד לטיול: רשימת מקומות בצד, וכל מקום נפתח בכרטיס האמיתי במפות.",
+    "category": "כיף ומשחקים",
+    "models": [
+      "לא תועד"
+    ],
+    "tools": [
+      "אתר סטטי",
+      "Google Maps"
+    ],
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "verification_status": "לא נבדק",
+    "credit_mode": "full_name",
+    "draft": false,
+    "path": "/builtthiswithai-preview/projects/trip-maps/"
+  },
+  {
+    "slug": "screenshot-to-code",
+    "name": "מצילום מסך לקוד",
+    "one_liner": "מעלים צילום של ממשק ומקבלים קוד ב-HTML, ב-React או ב-Vue.",
+    "category": "פרודוקטיביות",
+    "models": [
+      "Gemini",
+      "GPT",
+      "Claude"
+    ],
+    "tools": [
+      "FastAPI",
+      "React",
+      "Vite",
+      "Replicate"
+    ],
+    "difficulty": "מתקדם",
+    "build_time": "יום ויותר",
+    "verification_status": "לא נבדק",
+    "credit_mode": "full_name",
+    "draft": false,
+    "path": "/builtthiswithai-preview/projects/screenshot-to-code/"
+  },
+  {
+    "slug": "gpt-researcher",
+    "name": "סוכן מחקר עם מקורות",
+    "one_liner": "שואלים שאלה ומקבלים דוח עם מקורות, מהרשת או ממסמכים מקומיים.",
+    "category": "לימודים",
+    "models": [
+      "OpenAI",
+      "LLM תואם"
+    ],
+    "tools": [
+      "Tavily",
+      "Python",
+      "FastAPI"
+    ],
+    "difficulty": "מתקדם",
+    "build_time": "כמה שעות",
+    "verification_status": "לא נבדק",
+    "credit_mode": "full_name",
+    "draft": false,
+    "path": "/builtthiswithai-preview/projects/gpt-researcher/"
+  },
+  {
+    "slug": "houseplant-manager",
+    "name": "מנהל צמחי הבית",
+    "one_liner": "מעקב אחרי השקיה וטיפול בצמחי הבית, במקום לזכור הכול בראש.",
+    "category": "בית ומשפחה",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "Claude"
+    ],
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "verification_status": "לא נבדק",
+    "credit_mode": "full_name",
+    "draft": true,
+    "path": "/builtthiswithai-preview/projects/houseplant-manager/"
+  },
+  {
+    "slug": "gym-together",
+    "name": "יומן אימונים לשניים",
+    "one_liner": "מעקב אחרי אימונים של שני מתאמנים: מה בוצע, באיזה משקל, ומתי.",
+    "category": "בית ומשפחה",
+    "models": [
+      "לא תועד"
+    ],
+    "tools": [
+      "אפליקציית ווב"
+    ],
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "verification_status": "לא נבדק",
+    "credit_mode": "pending",
+    "draft": true,
+    "path": "/builtthiswithai-preview/projects/gym-together/"
+  },
+  {
+    "slug": "recipe-interview",
+    "name": "מתכונים מתוך שיחה",
+    "one_liner": "אתר מתכונים קריא, שבו כל מנה נאספת משיחה עם מי שבשל אותה.",
+    "category": "בית ומשפחה",
+    "models": [
+      "לא תועד"
+    ],
+    "tools": [
+      "אתר"
+    ],
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "verification_status": "לא נבדק",
+    "credit_mode": "pending",
+    "draft": true,
+    "path": "/builtthiswithai-preview/projects/recipe-interview/"
+  }
+]

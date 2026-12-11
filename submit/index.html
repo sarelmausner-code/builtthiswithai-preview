@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#ececec">
+  <meta name="description" content="מעתיקים פרומפט, מריצים אותו בכלי ה-AI, מדביקים את הקובץ ומאשרים כרטיס.">
+  <title>הגשת פרויקט · ⁦Built This With AI⁩</title>
+  <link rel="icon" href="/builtthiswithai-preview/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/builtthiswithai-preview/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">דילוג לתוכן</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="/builtthiswithai-preview/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l2.4 8.3L27 14.2l-8.6 2.4L16 25.5l-2.4-8.9L5 14.2l8.6-2.4z"/></svg>
+        <span><bdi class="brand-name" dir="ltr" lang="en">Built This With AI</bdi></span>
+      </a>
+      <nav class="nav" aria-label="ראשי"><a href="/builtthiswithai-preview/">דף הבית</a><a href="/builtthiswithai-preview/about/">אודות</a><a href="/builtthiswithai-preview/privacy/">פרטיות</a></nav>
+      <a class="btn btn-small" href="/builtthiswithai-preview/submit/" aria-current="page">הגישו פרויקט</a>
+    </div>
+  </header>
+  <main id="main"><section class="wrap submit-page">
+    <header class="page-head">
+      <h1>הגשת פרויקט</h1>
+      <p class="lede">שלושה צעדים. הפרומפט כותב כמעט את כל הכרטיס. אתם מדביקים, מוסיפים צילומי מסך, בוחרים איך להופיע, ומאשרים.</p>
+    </header>
+    <ol class="steps">
+      <li>
+        <h2>מעתיקים את הפרומפט</h2>
+        <p>הפרומפט באנגלית כי הוא רץ בתוך כלי ה-AI. את טקסט הכרטיס הוא כותב בעברית, ומסיר מפתחות ופרטים אישיים.</p>
+        <div class="prompt-box">
+          <div class="prompt-bar">
+            <button type="button" class="btn btn-small" data-copy-target="sharing-prompt">העתקת הפרומפט</button>
+            <a class="btn secondary btn-small" href="/builtthiswithai-preview/sharing-prompt.txt" download="sharing-prompt.txt">הורדה</a>
+          </div>
+          <pre id="prompt-view" dir="ltr" lang="en">You are documenting a project that was built with AI, so someone else can rebuild a functionally equivalent project from your output alone.
+
+The public site is called Built This With AI. Keep that name in English and do not translate it.
+
+Produce ONE Markdown file and nothing else inside the code block. The file is the whole delivery. It has YAML front matter (the public card) and a body (the replication guide).
+
+Look at everything you can access: project files, code, configs, prompts, and the chat history used to build the project. Never invent a model name, a price, a file path, a command, or a result. If something you need is missing, list at most 5 questions under the heading &quot;## Open questions&quot; at the very end of the body.
+
+SAFETY
+1. Replace every secret (API keys, tokens, passwords, webhook URLs, cookies, private URLs, account IDs) with a placeholder such as &lt;YOUR_API_KEY&gt;. Never output a real secret.
+2. Remove personal data: real names of private people, emails, phone numbers, home addresses, ID numbers, photos of people, private file paths, employer names, and any detail about a partner or family member. Use neutral examples such as &quot;אדם א׳&quot; or &quot;example.com&quot;.
+3. Do not paste third-party copyrighted code, images, or prose. Name the work and link to it.
+4. If a step deletes files, sends a message, spends money, or touches an account, start that step with [CAUTION] and say why it is needed.
+5. Write the front-matter text in Hebrew. Product names, model names, and URLs stay as they are. category, difficulty, and build_time must be copied exactly from the lists below.
+6. Write sections 1 through 12 in plain imperative English.
+7. Do not set a creator name, a credit link, or a verification score. The person adds credit in the form. The site sets verification after review.
+8. Do not put a line that contains only --- inside the front matter. Do not use tabs, anchors, inline comments, or nested YAML objects.
+
+FRONT MATTER
+Start the file with a line that is only --- and end the front matter with a line that is only ---.
+Use double-quoted strings. For a value longer than one line, use a literal block (`key: |`) and indent the following lines by two spaces.
+Lists are &quot;- &quot; items under the key. Strings inside lists are double-quoted.
+one_liner is at most 140 characters.
+
+Fields, in this order:
+name: Hebrew project name
+one_liner: Hebrew hook, one sentence, at most 140 characters
+what_it_does: Hebrew. What the finished thing does.
+problem: Hebrew. The problem it solves, from the builder's point of view, without private names.
+models: list of model names actually used. If you do not know, use a single Hebrew item &quot;לא תועד&quot; and explain the gap in section 2. Do not guess a vendor.
+tools: list of tools, apps, and services actually used.
+category: exactly one of: פרודוקטיביות | בית ומשפחה | כסף | יצירה ומדיה | לימודים | עבודה ועסק | כיף ומשחקים | אוטומציה | אחר
+difficulty: exactly one of: קל | בינוני | מתקדם
+build_time: exactly one of: עד שעה | כמה שעות | יום ויותר
+needs_paid_services: Hebrew. &quot;לא&quot; or &quot;כן&quot; plus which service.
+screenshot_captions: 1 to 4 short Hebrew captions for screenshots the human will attach. Do not generate images. Do not describe a real person's photo. If the only visuals contain personal data, describe a safe illustration instead.
+
+BODY
+Use these headings exactly. If a section does not apply, write: N/A - reason.
+
+## 1. Goal and expected result
+What the finished project does, who uses it, and what success looks like.
+
+## 2. Models and tools
+Each model and tool, version if known, what it was used for, cost, and a free alternative if one exists.
+
+## 3. Prerequisites and accounts
+What the builder needs before starting. Secrets only as placeholders.
+
+## 4. Architecture
+Components, data flow, and the final file tree.
+
+## 5. Build steps
+Every step has three parts: the goal, the exact prompt or command to run, and the expected result.
+
+## 6. Key prompts and instruction files
+System prompts, skill files, and templates, verbatim, after secrets and personal data are removed.
+
+## 7. Configuration and placeholders
+A table with three columns: placeholder, what to put there, where to get it.
+
+## 8. Acceptance tests
+3 to 7 checks a stranger can run. Each check is Given / When / Then.
+
+## 9. Known pitfalls and fixes
+What actually went wrong while building, and the fix. If you know of none, write: unknown.
+
+## 10. Cost and time
+Real figures, or unknown. Do not invent a price.
+
+## 11. Variations and next ideas
+
+## 12. Safety checklist
+[ ] secrets removed
+[ ] personal data removed
+[ ] third-party material linked, not pasted
+
+QUALITY
+- The file must be enough for another AI assistant to rebuild a functionally equivalent project.
+- Prefer a smaller honest file over a fluent invented one.
+
+OUTPUT
+Return the file in one fenced markdown code block.
+After the block, one line and nothing else:
+secrets removed (yes/no), personal data removed (yes/no), card in Hebrew (yes/no), acceptance tests included (yes/no).</pre>
+        </div>
+      </li>
+      <li>
+        <h2>מריצים אותו בכלי ה-AI</h2>
+        <p>בתוך הפרויקט עצמו, בכלי שבו הוא נבנה. מבקשים את הקובץ האחד שהפרומפט מגדיר: Markdown עם חלק עליון (YAML) ומתחתיו הוראות שחזור.</p>
+      </li>
+      <li>
+        <h2>מדביקים, משלימים ומאשרים</h2>
+        <p>הדביקו את הקובץ או העלו אותו. תופיע תצוגה מקדימה עם שדות שאפשר לתקן. אחר כך מוסיפים צילומי מסך, בוחרים קרדיט, ומאשרים. השליחה עצמה עדיין ממתין: נוצר מטען להעתקה, ואפשר לפתוח את טופס Google או מייל.</p>
+        <p class="callout warn"><strong>הטופס עדיין לא נוצר.</strong> הקישור שמור מראש ומסומן כממתין: <span dir="ltr">https://docs.google.com/forms/d/e/PLACEHOLDER_GOOGLE_FORM_ID/viewform</span></p>
+        <div class="paste-box">
+          <label for="source">הקובץ שהתקבל</label>
+          <textarea id="source" dir="auto" placeholder="הדביקו כאן את הקובץ, כולל שורות ---"></textarea>
+          <div class="paste-actions">
+            <label class="btn secondary btn-small file-btn">העלאת קובץ<input id="source-file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain"></label>
+            <button type="button" class="btn btn-small" id="parse-button">קריאת הקובץ</button>
+          </div>
+          <p id="parse-error" class="form-error" hidden></p>
+          <ul id="parse-warnings" class="warnings" hidden></ul>
+        </div>
+        <div id="editor" hidden>
+          <div class="editor-grid">
+            <form id="card-form" class="card-form">
+              <label>שם הפרויקט<input id="f-name" required maxlength="120"></label>
+              <label>משפט פתיחה<input id="f-one" required maxlength="140"><span class="counter" id="one-count"></span></label>
+              <label>מה זה עושה<textarea id="f-does" rows="4"></textarea></label>
+              <label>איזו בעיה זה פותר<textarea id="f-problem" rows="3"></textarea></label>
+              <label>מודלים, שורה לכל מודל<textarea id="f-models" rows="3"></textarea></label>
+              <label>כלים, שורה לכל כלי<textarea id="f-tools" rows="3"></textarea></label>
+              <label>קטגוריה<select id="f-category"><option value="פרודוקטיביות">פרודוקטיביות</option><option value="בית ומשפחה">בית ומשפחה</option><option value="כסף">כסף</option><option value="יצירה ומדיה">יצירה ומדיה</option><option value="לימודים">לימודים</option><option value="עבודה ועסק">עבודה ועסק</option><option value="כיף ומשחקים">כיף ומשחקים</option><option value="אוטומציה">אוטומציה</option><option value="אחר">אחר</option></select></label>
+              <div class="split">
+                <label>קושי<select id="f-difficulty"><option value="קל">קל</option><option value="בינוני">בינוני</option><option value="מתקדם">מתקדם</option></select></label>
+                <label>זמן<select id="f-time"><option value="עד שעה">עד שעה</option><option value="כמה שעות">כמה שעות</option><option value="יום ויותר">יום ויותר</option></select></label>
+              </div>
+              <label>שירות בתשלום<input id="f-paid"></label>
+              <label>קובץ השחזור, בלי החלק העליון<textarea id="f-body" rows="10" dir="ltr" lang="en"></textarea></label>
+              <fieldset>
+                <legend>צילומי מסך</legend>
+                <p class="fine">עד 4 תמונות. הן נשארות במכשיר ולא נשלחות לשרת. בלי פרטים אישיים ובלי מפתחות על המסך.</p>
+                <label class="btn secondary btn-small file-btn">בחירת תמונות<input id="shot-input" type="file" accept="image/*" multiple></label>
+                <div id="shot-list" class="shot-list"></div>
+              </fieldset>
+              <fieldset>
+                <legend>איך להופיע בכרטיס</legend>
+                <p>כל מגיש בוחר: להישאר אנונימי, שם תצוגה או כינוי, או שם מלא. אפשר גם לבחור אילו דרכי קשר יוצגו: אתר, X, אינסטגרם, GitHub או אימייל. הכול רשות. מה שלא סימנתם להצגה לא נכנס לכרטיס ולא למטען. במצב אנונימי לא מוצגים שם ולא קישורים, והכרטיס אומר «יוצר אנונימי».</p>
+                <div class="choices"><label class="choice">
+        <input type="radio" name="credit_mode" value="anonymous">
+        <span><strong>אנונימי</strong><small>בכרטיס יופיע «יוצר אנונימי», בלי שם ובלי קישורים</small></span>
+      </label><label class="choice">
+        <input type="radio" name="credit_mode" value="display_name" checked>
+        <span><strong>שם תצוגה או כינוי</strong><small>כל שם שתבחרו להציג</small></span>
+      </label><label class="choice">
+        <input type="radio" name="credit_mode" value="full_name">
+        <span><strong>שם מלא</strong><small>השם המלא שיופיע בכרטיס</small></span>
+      </label></div>
+                <label id="name-label">השם שיופיע<input id="f-creator" maxlength="80" autocomplete="name"></label>
+                <div id="link-fields"><div class="link-row">
+        <label class="check"><input type="checkbox" data-show="link_website"><span>להציג</span></label>
+        <label class="grow"><span>אתר</span><input type="text" data-link="link_website" placeholder="https://example.com" inputmode="url" autocomplete="off"></label>
+      </div><div class="link-row">
+        <label class="check"><input type="checkbox" data-show="link_x"><span>להציג</span></label>
+        <label class="grow"><span>X</span><input type="text" data-link="link_x" placeholder="https://x.com/name" inputmode="url" autocomplete="off"></label>
+      </div><div class="link-row">
+        <label class="check"><input type="checkbox" data-show="link_instagram"><span>להציג</span></label>
+        <label class="grow"><span>אינסטגרם</span><input type="text" data-link="link_instagram" placeholder="https://instagram.com/name" inputmode="url" autocomplete="off"></label>
+      </div><div class="link-row">
+        <label class="check"><input type="checkbox" data-show="link_github"><span>להציג</span></label>
+        <label class="grow"><span>GitHub</span><input type="text" data-link="link_github" placeholder="https://github.com/name" inputmode="url" autocomplete="off"></label>
+      </div><div class="link-row">
+        <label class="check"><input type="checkbox" data-show="link_email"><span>להציג</span></label>
+        <label class="grow"><span>אימייל</span><input type="text" data-link="link_email" placeholder="name@example.com" inputmode="email" autocomplete="off"></label>
+      </div></div>
+              </fieldset>
+              <fieldset>
+                <legend>אישור</legend>
+                <label class="check"><input id="c-own" type="checkbox"><span>הפרויקט שלי, או שיש לי רשות להגיש אותו.</span></label>
+                <label class="check"><input id="c-pub" type="checkbox"><span>אני מאשר/ת לפרסם את הכרטיס ואת קובץ השחזור, עם הקרדיט שבחרתי.</span></label>
+                <label class="check"><input id="c-clean" type="checkbox"><span>הקובץ נקי ממפתחות, מסיסמאות ומפרטים אישיים שלא ביקשתי להציג.</span></label>
+              </fieldset>
+              <ul id="missing" class="warnings"></ul>
+              <button type="button" class="btn" id="approve" disabled>אישור ויצירת המטען</button>
+            </form>
+            <aside class="preview-col">
+              <h2>תצוגה מקדימה</h2>
+              <p class="fine">סטטוס הבדיקה תמיד «לא נבדק» בשלב ההגשה. ציון לא נקבע כאן.</p>
+              <article class="card preview-card" id="preview" aria-live="polite"></article>
+            </aside>
+          </div>
+        </div>
+        <section id="result" class="result" hidden>
+          <h2>המטען מוכן</h2>
+          <p>העתיקו אותו או הורידו את הקובץ. צילומי המסך לא כלולים בתוכו. אחר כך אפשר לפתוח את טופס Google הממתין, או מייל בלי נמען מוגדר, ולצרף את הקובץ ואת התמונות ידנית.</p>
+          <div class="result-actions">
+            <button type="button" class="btn btn-small" id="copy-payload">העתקת המטען</button>
+            <button type="button" class="btn secondary btn-small" id="download-json">הורדת JSON</button>
+            <button type="button" class="btn secondary btn-small" id="download-md">הורדת קובץ השחזור</button>
+            <a class="btn secondary btn-small" id="open-form" href="https://docs.google.com/forms/d/e/PLACEHOLDER_GOOGLE_FORM_ID/viewform" rel="noopener noreferrer" target="_blank">פתיחת הטופס (ממתין)</a>
+            <a class="btn secondary btn-small" id="open-mail" href="#">פתיחת מייל עם תקציר</a>
+          </div>
+          <pre id="payload" dir="ltr" lang="en"></pre>
+        </section>
+      </li>
+    </ol>
+  </section>
+  <script type="application/json" id="sharing-prompt">"You are documenting a project that was built with AI, so someone else can rebuild a functionally equivalent project from your output alone.\n\nThe public site is called Built This With AI. Keep that name in English and do not translate it.\n\nProduce ONE Markdown file and nothing else inside the code block. The file is the whole delivery. It has YAML front matter (the public card) and a body (the replication guide).\n\nLook at everything you can access: project files, code, configs, prompts, and the chat history used to build the project. Never invent a model name, a price, a file path, a command, or a result. If something you need is missing, list at most 5 questions under the heading \"## Open questions\" at the very end of the body.\n\nSAFETY\n1. Replace every secret (API keys, tokens, passwords, webhook URLs, cookies, private URLs, account IDs) with a placeholder such as \u003cYOUR_API_KEY>. Never output a real secret.\n2. Remove personal data: real names of private people, emails, phone numbers, home addresses, ID numbers, photos of people, private file paths, employer names, and any detail about a partner or family member. Use neutral examples such as \"אדם א׳\" or \"example.com\".\n3. Do not paste third-party copyrighted code, images, or prose. Name the work and link to it.\n4. If a step deletes files, sends a message, spends money, or touches an account, start that step with [CAUTION] and say why it is needed.\n5. Write the front-matter text in Hebrew. Product names, model names, and URLs stay as they are. category, difficulty, and build_time must be copied exactly from the lists below.\n6. Write sections 1 through 12 in plain imperative English.\n7. Do not set a creator name, a credit link, or a verification score. The person adds credit in the form. The site sets verification after review.\n8. Do not put a line that contains only --- inside the front matter. Do not use tabs, anchors, inline comments, or nested YAML objects.\n\nFRONT MATTER\nStart the file with a line that is only --- and end the front matter with a line that is only ---.\nUse double-quoted strings. For a value longer than one line, use a literal block (`key: |`) and indent the following lines by two spaces.\nLists are \"- \" items under the key. Strings inside lists are double-quoted.\none_liner is at most 140 characters.\n\nFields, in this order:\nname: Hebrew project name\none_liner: Hebrew hook, one sentence, at most 140 characters\nwhat_it_does: Hebrew. What the finished thing does.\nproblem: Hebrew. The problem it solves, from the builder's point of view, without private names.\nmodels: list of model names actually used. If you do not know, use a single Hebrew item \"לא תועד\" and explain the gap in section 2. Do not guess a vendor.\ntools: list of tools, apps, and services actually used.\ncategory: exactly one of: פרודוקטיביות | בית ומשפחה | כסף | יצירה ומדיה | לימודים | עבודה ועסק | כיף ומשחקים | אוטומציה | אחר\ndifficulty: exactly one of: קל | בינוני | מתקדם\nbuild_time: exactly one of: עד שעה | כמה שעות | יום ויותר\nneeds_paid_services: Hebrew. \"לא\" or \"כן\" plus which service.\nscreenshot_captions: 1 to 4 short Hebrew captions for screenshots the human will attach. Do not generate images. Do not describe a real person's photo. If the only visuals contain personal data, describe a safe illustration instead.\n\nBODY\nUse these headings exactly. If a section does not apply, write: N/A - reason.\n\n## 1. Goal and expected result\nWhat the finished project does, who uses it, and what success looks like.\n\n## 2. Models and tools\nEach model and tool, version if known, what it was used for, cost, and a free alternative if one exists.\n\n## 3. Prerequisites and accounts\nWhat the builder needs before starting. Secrets only as placeholders.\n\n## 4. Architecture\nComponents, data flow, and the final file tree.\n\n## 5. Build steps\nEvery step has three parts: the goal, the exact prompt or command to run, and the expected result.\n\n## 6. Key prompts and instruction files\nSystem prompts, skill files, and templates, verbatim, after secrets and personal data are removed.\n\n## 7. Configuration and placeholders\nA table with three columns: placeholder, what to put there, where to get it.\n\n## 8. Acceptance tests\n3 to 7 checks a stranger can run. Each check is Given / When / Then.\n\n## 9. Known pitfalls and fixes\nWhat actually went wrong while building, and the fix. If you know of none, write: unknown.\n\n## 10. Cost and time\nReal figures, or unknown. Do not invent a price.\n\n## 11. Variations and next ideas\n\n## 12. Safety checklist\n[ ] secrets removed\n[ ] personal data removed\n[ ] third-party material linked, not pasted\n\nQUALITY\n- The file must be enough for another AI assistant to rebuild a functionally equivalent project.\n- Prefer a smaller honest file over a fluent invented one.\n\nOUTPUT\nReturn the file in one fenced markdown code block.\nAfter the block, one line and nothing else:\nsecrets removed (yes/no), personal data removed (yes/no), card in Hebrew (yes/no), acceptance tests included (yes/no)."</script>
+  <script type="application/json" id="site-client">{"brandName":"Built This With AI","googleFormUrl":"https://docs.google.com/forms/d/e/PLACEHOLDER_GOOGLE_FORM_ID/viewform","formIsPlaceholder":true}</script></main>
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p><bdi class="brand-name" dir="ltr" lang="en">Built This With AI</bdi> · אתר בהקמה, לא פתוח לאינדוקס</p>
+      <nav aria-label="תחתית"><a href="/builtthiswithai-preview/">דף הבית</a><a href="/builtthiswithai-preview/about/">אודות</a><a href="/builtthiswithai-preview/privacy/">פרטיות</a><a href="/builtthiswithai-preview/submit/">הגשה</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="/builtthiswithai-preview/js/copy.js"></script><script type="module" src="/builtthiswithai-preview/js/submit.js"></script>
+</body>
+</html>
