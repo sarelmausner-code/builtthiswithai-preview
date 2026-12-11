@@ -71,11 +71,13 @@ export function renderMarkdown(markdown) {
       continue;
     }
 
-    if (line.startsWith("```")) {
-      const lang = line.slice(3).trim();
+    const fence = /^(```|~~~)/.exec(line);
+    if (fence) {
+      const marker = fence[1];
+      const lang = line.slice(marker.length).trim();
       const code = [];
       index += 1;
-      while (index < lines.length && !lines[index].startsWith("```")) {
+      while (index < lines.length && !lines[index].startsWith(marker)) {
         code.push(lines[index]);
         index += 1;
       }
@@ -105,7 +107,7 @@ export function renderMarkdown(markdown) {
         quote.push(lines[index].replace(/^>\s?/, ""));
         index += 1;
       }
-      html.push(`<blockquote><p>${inline(quote.join(" "))}</p></blockquote>`);
+      html.push(`<blockquote dir="auto"><p>${inline(quote.join(" "))}</p></blockquote>`);
       continue;
     }
 
@@ -149,7 +151,7 @@ export function renderMarkdown(markdown) {
     while (
       index < lines.length &&
       lines[index].trim() &&
-      !lines[index].startsWith("```") &&
+      !/^(```|~~~)/.test(lines[index]) &&
       !/^(#{1,3})\s+/.test(lines[index]) &&
       !lines[index].startsWith(">") &&
       !/^\s*[-*]\s+/.test(lines[index]) &&

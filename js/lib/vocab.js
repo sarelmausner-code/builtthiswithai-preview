@@ -75,4 +75,7 @@ export const knownKeys = [
   "source_home",
   "facts_checked_on",
   "order",
+  "prompt_file",
+  "page_body",
+  "demo",
 ];

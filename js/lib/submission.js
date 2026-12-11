@@ -73,6 +73,9 @@ export function normalizeProject(data, { slug, body = "", raw = "" } = {}) {
     source_home: asText(data.source_home),
     facts_checked_on: asText(data.facts_checked_on),
     order: Number(data.order ?? 999),
+    prompt_file: asText(data.prompt_file),
+    page_body: asText(data.page_body),
+    demo: asText(data.demo),
   };
 }
 
@@ -256,7 +259,7 @@ export function seedErrors(project) {
   if (project.verification_status !== "נבדק" && project.verification_score != null) {
     errors.push(`${project.slug}: score without verified status`);
   }
-  if (!project.draft && !/## 8\. Acceptance tests/.test(project.body)) errors.push(`${project.slug}: missing tests`);
+  if (!project.draft && !project.prompt_file && !/## 8\. Acceptance tests/.test(project.body)) errors.push(`${project.slug}: missing tests`);
   if (project.draft && !/draft placeholder/.test(project.body)) errors.push(`${project.slug}: draft marker`);
   if (findSecrets(project.raw).length) errors.push(`${project.slug}: secret pattern`);
   return errors;

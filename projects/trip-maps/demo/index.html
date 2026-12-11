@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>סוף שבוע בתל אביב–יפו</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="סוף שבוע בתל אביב–יפו">
+<meta property="og:description" content="מפת טיול: 8 מקומות בתל אביב ויפו, שישי–שבת">
+<meta name="theme-color" content="#f08a24">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root { --content-dir: rtl; --bg: #fbf6ee; --card: #fff; --ink: #2b2118; --muted: #6b5a4a; --accent: #e8711c; --accent-d: #b85310; --tint: #fff1e3; --line: #eee3d4; --r: 14px;
+  --font: -apple-system, "Segoe UI", Roboto, "Heebo", Arial, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-tap-highlight-color: transparent; }
+body { overflow-x: hidden; min-height: 100dvh; }
+button, a { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent-d); outline-offset: 2px; }
+#top { padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left));
+  background: linear-gradient(135deg, #ffe2bf, #fff4e4 60%); border-bottom: 1px solid var(--line); }
+#top h1 { margin: 0; font-size: 1.35rem; line-height: 1.25; }
+#top .sub { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+#filters { padding: 8px 0 6px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.chips::-webkit-scrollbar { display: none; }
+.chips { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }
+.chip { flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 1px 2px rgba(80,50,20,.06); white-space: nowrap; font-size: .92rem; }
+.chip .cnt { font-size: .78rem; color: var(--muted); background: #f5ece0; border-radius: 999px; padding: 1px 7px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip[aria-pressed="true"] .cnt { background: rgba(255,255,255,.25); color: #fff; }
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; }
+.chip[aria-pressed="true"] .dot { box-shadow: 0 0 0 2px #fff; }
+#map { width: 100%; height: 100%; background: #eae4da; }
+#mapwrap { position: sticky; top: 0; z-index: 5; height: min(46dvh, 420px); box-shadow: 0 4px 12px rgba(80,50,20,.12); }
+.nomap { display: flex; align-items: center; justify-content: center; height: 100%; padding: 16px; text-align: center; color: var(--muted); }
+#listwrap { padding: 8px 12px calc(24px + env(safe-area-inset-bottom)); }
+#list { list-style: none; margin: 0; padding: 0; }
+.grp { margin: 14px 4px 6px; font-weight: 700; color: var(--accent-d); font-size: .95rem; }
+.row { background: var(--card); border-radius: var(--r); margin: 0 0 10px; box-shadow: 0 1px 3px rgba(80,50,20,.08), 0 4px 14px rgba(80,50,20,.05);
+  border-inline-start: 4px solid transparent; overflow: hidden; }
+.row.sel { background: var(--tint); border-inline-start-color: var(--accent); }
+.row-btn { width: 100%; min-height: 56px; display: flex; align-items: flex-start; gap: 10px; padding: 10px 10px 4px; border: 0; background: transparent; color: inherit; text-align: start; cursor: pointer; }
+.badge { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; color: #fff; background: var(--c); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem; margin-top: 2px; }
+.thumb { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; position: relative; background: #eee; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb.fallback { background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #ffd29a)); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+.thumb.fallback .fe { font-size: 1.3rem; line-height: 1; }
+.thumb.fallback .fn { font-size: .7rem; font-weight: 700; margin-top: 2px; }
+.txt { flex: 1 1 auto; min-width: 0; }
+.name { font-weight: 700; font-size: 1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: .85rem; line-height: 1.35; margin-top: 2px; overflow-wrap: anywhere; }
+.note { font-size: .85rem; margin-top: 3px; overflow-wrap: anywhere; }
+.unv { display: inline-block; margin-top: 4px; font-size: .75rem; color: #8a3b00; background: #ffe7cc; border-radius: 6px; padding: 1px 6px; }
+.row .gmaps-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin: 0 0 4px; margin-inline-start: 100px;
+  color: var(--accent-d); font-size: .85rem; font-weight: 600; text-decoration: none; }
+.row .gmaps-link:hover { text-decoration: underline; }
+.empty { padding: 24px 8px; text-align: center; color: var(--muted); }
+/* markers */
+.pin-wrap { background: none; border: 0; }
+.leaflet-marker-icon.pin-wrap, .leaflet-marker-icon.pin-wrap.leaflet-interactive { pointer-events: none; }
+.pin-wrap .pin { pointer-events: auto; }
+.pin { --dx: 0px; --dy: 0px; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: translate(var(--dx), var(--dy)) rotate(-45deg); background: var(--c);
+  border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .15s; }
+.pin span { transform: rotate(45deg); color: #fff; font: 700 13px/1 system-ui, sans-serif; }
+.pin.sel { transform: translate(var(--dx), var(--dy)) rotate(-45deg) scale(1.2); box-shadow: 0 0 0 3px #fff, 0 4px 14px rgba(0,0,0,.5); }
+/* popup */
+.leaflet-popup-content { margin: 10px; direction: var(--content-dir); }
+.leaflet-popup-content-wrapper { border-radius: var(--r); }
+.pp { width: min(260px, calc(100vw - 64px)); font-family: var(--font); color: var(--ink); text-align: start; }
+.pp .thumb { width: 100%; height: 130px; border-radius: 10px; }
+.pp .thumb.fallback .fe { font-size: 2rem; } .pp .thumb.fallback .fn { font-size: .9rem; }
+.pp .credit { font-size: .7rem; color: var(--muted); margin-top: 3px; min-height: 1em; }
+.pp .credit a { color: var(--muted); }
+.pp .tag { font-size: .78rem; color: var(--muted); margin-top: 6px; }
+.pp h3 { margin: 2px 0 2px; font-size: 1.05rem; line-height: 1.3; overflow-wrap: anywhere; }
+.pp .addr { font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+.pp .btns { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.pp .btns a { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .92rem; }
+.pp .btns a.gmaps-link { background: var(--accent); color: #fff; }
+.pp .btns a.sec { background: #f5ece0; color: var(--ink); }
+.leaflet-container a.gmaps-link { color: #fff; }
+@media (min-width: 900px) and (orientation: landscape) {
+  html, body { height: 100%; overflow: hidden; }
+  body { direction: ltr; display: grid; grid-template-columns: clamp(340px, 26vw, 440px) 1fr; grid-template-rows: auto auto 1fr; height: 100dvh; min-height: 0; }
+  #top, #filters, #listwrap { grid-column: 1; direction: var(--content-dir); }
+  #top { grid-row: 1; } #filters { grid-row: 2; } #listwrap { grid-row: 3; overflow-y: auto; min-height: 0; }
+  #mapwrap { grid-column: 2; grid-row: 1 / 4; position: static; height: 100dvh; box-shadow: none; }
+  /* desktop: chips wrap, never scroll out of sight */
+  .chips { flex-wrap: wrap; overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
+}
+</style>
+</head>
+<body>
+<header id="top"><h1 id="title"></h1><p class="sub" id="sub"></p></header>
+<nav id="filters" aria-label="סינון"><div class="chips" id="dayChips"></div><div class="chips" id="catChips"></div></nav>
+<main id="mapwrap"><div id="map" role="region" aria-label="מפה"></div></main>
+<section id="listwrap"><ol id="list"></ol></section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const TRIP = {
+  title: "סוף שבוע בתל אביב–יפו", subtitle: "שישי–שבת",
+  lang: "he", dir: "rtl",
+  days: [{ key: "d1", label: "יום 1 · שישי" }, { key: "d2", label: "יום 2 · שבת" }],
+  cats: [
+    { key: "food", label: "אוכל", color: "#d9480f", emoji: "🍽️" },
+    { key: "shop", label: "קניות", color: "#c2255c", emoji: "🛍️" },
+    { key: "sights", label: "אתרים", color: "#1864ab", emoji: "🏛️" },
+    { key: "culture", label: "תרבות", color: "#6741d9", emoji: "🎭" }
+  ]
+};
+const PLACES = [
+  { id: "p1", n: 1, name: "Sarona Market", city: "תל אביב", address: "3 Aluf Kalman Magen St, Tel Aviv", day: "d1", cat: "food",
+    note: "שוק אוכל מקורה", hours: "", url: "", lat: 32.07110, lng: 34.78706, approx: false, verified: true,
+    wiki: ["en:Sarona Market", "he:שרונה מרקט"], photo: "" },
+  { id: "p2", n: 2, name: "שוק הכרמל", city: "תל אביב", address: "רחוב הכרמל, תל אביב", day: "d1", cat: "food",
+    note: "לטייל בין הדוכנים", hours: "", url: "", lat: 32.06837, lng: 34.76855, approx: false, verified: true,
+    wiki: ["en:Carmel Market", "he:שוק הכרמל"], photo: "" },
+  { id: "p3", n: 3, name: "מדרחוב נחלת בנימין", city: "תל אביב", address: "נחלת בנימין 2, תל אביב", day: "d1", cat: "shop",
+    note: "יריד אמנים בימי שלישי ושישי", hours: "", url: "", lat: 32.06949, lng: 34.77025, approx: false, verified: true,
+    wiki: ["en:Nahalat Binyamin", "he:נחלת בנימין"], photo: "" },
+  { id: "p4", n: 4, name: "Levinsky Market", city: "תל אביב", address: "Levinski Street 47, Tel Aviv", day: "d1", cat: "food",
+    note: "תבלינים ופירות יבשים", hours: "", url: "", lat: 32.05968, lng: 34.77252, approx: false, verified: true,
+    wiki: [], photo: "" },
+  { id: "p5", n: 5, name: "Jaffa Clock Tower", city: "יפו", address: "Yefet Street, Clock Tower Square, Jaffa", day: "d2", cat: "sights",
+    note: "", hours: "", url: "", lat: 32.05507, lng: 34.75627, approx: false, verified: true,
+    wiki: ["en:Jaffa Clock Tower", "he:מגדל השעון (יפו)"], photo: "" },
+  { id: "p6", n: 6, name: "Jaffa Flea Market", city: "יפו", address: "Olei Zion St, Jaffa, Tel Aviv", day: "d2", cat: "shop",
+    note: "שוק הפשפשים", hours: "", url: "", lat: 32.05361, lng: 34.75617, approx: false, verified: true,
+    wiki: ["he:שוק הפשפשים (יפו)"], photo: "" },
+  { id: "p7", n: 7, name: "נמל יפו", city: "יפו", address: "נמל יפו, יפו", day: "d2", cat: "sights",
+    note: "טיילת, מסעדות דגים", hours: "", url: "", lat: 32.05399, lng: 34.75027, approx: false, verified: true,
+    wiki: ["en:Jaffa Port", "he:נמל יפו"], photo: "" },
+  { id: "p8", n: 8, name: "מרכז סוזן דלל", city: "תל אביב", address: "Yehieli St 5, Tel Aviv", day: "d2", cat: "culture",
+    note: "מרכז מחול בנווה צדק", hours: "", url: "", lat: 32.06076, lng: 34.76425, approx: false, verified: true,
+    wiki: ["en:Suzanne Dellal Centre for Dance and Theatre", "he:מרכז סוזן דלל"], photo: "" }
+];
+window.PLACES = PLACES;
+
+const T = { gmaps: "פתיחה ב-Google Maps", apple: "Apple Maps", web: "אתר", all: "הכל", allDays: "כל הימים", places: "מקומות",
+  none: "אין מקומות שמתאימים", unv: "לא אומת, כדאי לבדוק לפני שמגיעים", credit: "תמונה: ויקיפדיה", nomap: "המפה דורשת חיבור לאינטרנט", hours: "שעות" };
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+function searchText(p) {
+  const parts = [p.name];
+  if (p.address) parts.push(p.address);
+  if (p.city && !(p.address || "").toLowerCase().includes(p.city.toLowerCase())) parts.push(p.city);
+  return parts.join(", ");
+}
+const gmapsUrl = p => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(searchText(p));
+const appleUrl = p => "https://maps.apple.com/?q=" + encodeURIComponent(searchText(p));
+const catOf = k => TRIP.cats.find(c => c.key === k) || TRIP.cats[0];
+const dayOf = k => TRIP.days.find(d => d.key === k) || { key: k, label: k };
+const byId = id => PLACES.find(p => p.id === id);
+
+/* photos */
+const photoCache = new Map();
+async function wikiPhoto(specs) {
+  for (const spec of [].concat(specs || [])) {
+    if (!spec || !spec.includes(":")) continue;
+    if (photoCache.has(spec)) { if (photoCache.get(spec)) return photoCache.get(spec); continue; }
+    let out = null;
+    try {
+      const i = spec.indexOf(":"), lang = spec.slice(0, i), title = spec.slice(i + 1);
+      const key = "wp:" + spec; let saved = null;
+      try { saved = sessionStorage.getItem(key); } catch (e) {}
+      if (saved !== null) { out = JSON.parse(saved); }
+      else {
+        const url = "https://" + lang + ".wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&titles=" + encodeURIComponent(title);
+        const r = await fetch(url);
+        if (r.ok) {
+          const j = await r.json();
+          const pg = Object.values((j.query && j.query.pages) || {})[0];
+          if (pg && pg.thumbnail) out = { src: pg.thumbnail.source, page: "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(pg.title.replace(/ /g, "_")) };
+        }
+        try { sessionStorage.setItem(key, JSON.stringify(out)); } catch (e) {}
+      }
+    } catch (e) { out = null; }
+    photoCache.set(spec, out);
+    if (out) return out;
+  }
+  return null;
+}
+const photos = {};   // id -> {src,page} once the image has really loaded
+function fallbackHTML(p) { const c = catOf(p.cat); return '<span class="fe" aria-hidden="true">' + c.emoji + '</span><span class="fn">' + p.n + '</span>'; }
+function thumbHTML(p) { return '<div class="thumb fallback" data-thumb="' + p.id + '" style="--c:' + catOf(p.cat).color + '">' + fallbackHTML(p) + '</div>'; }
+function applyPhoto(box, p) {
+  const ph = photos[p.id]; if (!ph || !box) return;
+  const im = new Image(); im.alt = p.name;
+  im.onload = () => { box.classList.remove("fallback"); box.textContent = ""; box.appendChild(im); };
+  im.onerror = () => {};
+  im.src = ph.src;
+  const cr = box.parentNode && box.parentNode.querySelector(".credit");
+  if (cr) cr.innerHTML = '<a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + T.credit + '</a>';
+}
+async function loadPhotos() {
+  await Promise.all(PLACES.map(async p => {
+    try {
+      let ph = null;
+      if (p.photo) ph = { src: p.photo, page: p.photo };
+      else ph = await wikiPhoto(p.wiki);
+      if (!ph) return;
+      await new Promise(res => { const im = new Image(); im.onload = () => { photos[p.id] = ph; res(); }; im.onerror = () => res(); im.src = ph.src; });
+      if (photos[p.id]) document.querySelectorAll('[data-thumb="' + p.id + '"]').forEach(b => applyPhoto(b, p));
+    } catch (e) {}
+  }));
+}
+
+/* state */
+const state = { day: "all", cat: "all", sel: null };
+const matches = (p, day = state.day, cat = state.cat) => (day === "all" || p.day === day) && (cat === "all" || p.cat === cat);
+
+/* header */
+document.documentElement.lang = TRIP.lang; document.documentElement.dir = TRIP.dir;
+document.documentElement.style.setProperty("--content-dir", TRIP.dir);
+document.getElementById("title").innerHTML = "<bdi>" + esc(TRIP.title) + "</bdi>";
+document.getElementById("sub").textContent = (TRIP.subtitle ? TRIP.subtitle + " · " : "") + PLACES.length + " " + T.places;
+
+/* list */
+const listEl = document.getElementById("list");
+function renderList() {
+  let h = "";
+  for (const d of TRIP.days) {
+    const ps = PLACES.filter(p => p.day === d.key).sort((a, b) => a.n - b.n);
+    if (!ps.length) continue;
+    h += '<li class="grp" role="presentation" data-day="' + d.key + '">' + esc(d.label) + '</li>';
+    for (const p of ps) {
+      const c = catOf(p.cat);
+      h += '<li class="row" data-id="' + p.id + '">' +
+        '<button class="row-btn" type="button">' +
+          '<span class="badge" style="--c:' + c.color + '">' + p.n + '</span>' + thumbHTML(p) +
+          '<span class="txt"><span class="name" style="display:block"><bdi>' + esc(p.name) + '</bdi></span>' +
+          '<span class="meta" style="display:block">' + esc(c.label) + (p.address || p.city ? ' · <bdi>' + esc(p.address || p.city) + '</bdi>' : '') + '</span>' +
+          (p.note ? '<span class="note" style="display:block" dir="auto">' + esc(p.note) + '</span>' : '') +
+          (p.hours ? '<span class="meta" style="display:block">' + T.hours + ': ' + esc(p.hours) + '</span>' : '') +
+          (p.verified ? '' : '<span class="unv">' + T.unv + '</span>') +
+          '</span></button>' +
+        '<a class="gmaps-link" href="' + esc(gmapsUrl(p)) + '" target="_blank" rel="noopener" aria-label="' + T.gmaps + ': ' + esc(p.name) + '">📍 ' + T.gmaps + '</a>' +
+        '</li>';
+    }
+  }
+  h += '<li class="empty" role="presentation" hidden>' + T.none + '</li>';
+  listEl.innerHTML = h;
+  listEl.querySelectorAll(".row").forEach(li => li.querySelector(".row-btn").addEventListener("click", () => select(li.dataset.id, "list")));
+}
+
+/* chips */
+function renderChips() {
+  const dayRow = document.getElementById("dayChips"), catRow = document.getElementById("catChips");
+  const chip = (kind, value, label, extra) => '<button type="button" class="chip" data-kind="' + kind + '" data-value="' + value + '" aria-pressed="false">' + (extra || '') + '<span>' + esc(label) + '</span><span class="cnt"></span></button>';
+  dayRow.innerHTML = chip("day", "all", T.allDays) + TRIP.days.map(d => chip("day", d.key, d.label)).join("");
+  catRow.innerHTML = chip("cat", "all", T.all) + TRIP.cats.map(c => chip("cat", c.key, c.label, '<span class="dot" style="--c:' + c.color + '"></span><span aria-hidden="true">' + c.emoji + '</span>')).join("");
+  document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { state[b.dataset.kind] = b.dataset.value; applyFilters(true); }));
+}
+function updateChips() {
+  document.querySelectorAll(".chip").forEach(b => {
+    const k = b.dataset.kind, v = b.dataset.value;
+    const n = PLACES.filter(p => k === "day" ? matches(p, v, state.cat) : matches(p, state.day, v)).length;
+    b.querySelector(".cnt").textContent = n;
+    b.setAttribute("aria-pressed", String(state[k] === v));
+  });
+}
+
+/* map */
+let map = null; const markers = {}; let routeLine = null;
+const hasL = typeof window.L !== "undefined";
+function pinIcon(p) {
+  return L.divIcon({ className: "pin-wrap", iconSize: [34, 42], iconAnchor: [17, 42], popupAnchor: [0, -38],
+    html: '<div class="pin" data-id="' + p.id + '" style="--c:' + catOf(p.cat).color + '"><span>' + p.n + "</span></div>" });
+}
+function popupHTML(p) {
+  const c = catOf(p.cat);
+  return '<div class="pp" data-id="' + p.id + '">' + thumbHTML(p) + '<div class="credit"></div>' +
+    '<div class="tag">' + c.emoji + ' ' + esc(c.label) + ' · ' + esc(dayOf(p.day).label) + '</div>' +
+    '<h3><bdi>' + p.n + '. ' + esc(p.name) + '</bdi></h3>' +
+    (p.address || p.city ? '<div class="addr"><bdi>' + esc(p.address || p.city) + '</bdi></div>' : '') +
+    (p.hours ? '<div class="addr">' + T.hours + ': ' + esc(p.hours) + '</div>' : '') +
+    (p.note ? '<div class="note" dir="auto">' + esc(p.note) + '</div>' : '') +
+    (p.verified ? '' : '<div class="unv">' + T.unv + '</div>') +
+    '<div class="btns"><a class="gmaps-link" href="' + esc(gmapsUrl(p)) + '" target="_blank" rel="noopener">' + T.gmaps + '</a>' +
+    '<a class="sec" href="' + esc(appleUrl(p)) + '" target="_blank" rel="noopener">' + T.apple + '</a>' +
+    (p.url ? '<a class="sec" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + T.web + '</a>' : '') + '</div></div>';
+}
+function initMap() {
+  if (!hasL) { document.getElementById("map").innerHTML = '<div class="nomap">' + T.nomap + '</div>'; return; }
+  try {
+    map = L.map("map", { zoomControl: false });
+    window.map = map;
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    for (const p of PLACES) {
+      const m = L.marker([p.lat, p.lng], { icon: pinIcon(p), title: p.n + ". " + p.name, riseOnHover: true });
+      m.bindPopup(() => popupHTML(p), { maxWidth: 280, autoPanPadding: [16, 16] });
+      m.on("click", () => select(p.id, "map"));
+      m.on("popupopen", e => { const box = e.popup.getElement() && e.popup.getElement().querySelector(".thumb"); if (box) applyPhoto(box, p); });
+      markers[p.id] = m;
+    }
+    map.on("zoomend moveend", spread);
+    map.on("popupclose", e => { if (state.sel && markers[state.sel] && markers[state.sel].getPopup() === e.popup) deselect(); });
+  } catch (e) { map = null; }
+}
+function pinEl(id) { const m = markers[id]; return m && m.getElement() ? m.getElement().querySelector(".pin") : null; }
+/* spread overlapping markers by a pixel offset (stored lat/lng never change) */
+function spread() {
+  if (!map) return;
+  const vis = PLACES.filter(p => markers[p.id] && map.hasLayer(markers[p.id]));
+  const pts = vis.map(p => map.latLngToContainerPoint([p.lat, p.lng]));
+  const parent = vis.map((_, i) => i), find = i => parent[i] === i ? i : (parent[i] = find(parent[i]));
+  for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) if (pts[i].distanceTo(pts[j]) < 40) parent[find(i)] = find(j);
+  const groups = {}; vis.forEach((p, i) => (groups[find(i)] = groups[find(i)] || []).push(i));
+  vis.forEach(p => { const el = pinEl(p.id); if (el) { el.style.setProperty("--dx", "0px"); el.style.setProperty("--dy", "0px"); } });
+  for (const g of Object.values(groups)) {
+    if (g.length < 2) continue;
+    g.sort((a, b) => vis[a].n - vis[b].n);
+    const cx = g.reduce((s, i) => s + pts[i].x, 0) / g.length, cy = g.reduce((s, i) => s + pts[i].y, 0) / g.length;
+    const R = Math.max(22, 22 / Math.sin(Math.PI / g.length));
+    g.forEach((i, k) => {
+      const a = -Math.PI / 2 + (2 * Math.PI * k) / g.length;
+      const tx = cx + R * Math.cos(a), ty = cy + R * Math.sin(a);
+      const el = pinEl(vis[i].id);
+      if (el) { el.style.setProperty("--dx", (tx - pts[i].x).toFixed(1) + "px"); el.style.setProperty("--dy", (ty - pts[i].y).toFixed(1) + "px"); }
+    });
+  }
+}
+function fitVisible() {
+  if (!map) return;
+  const vis = PLACES.filter(p => matches(p));
+  if (!vis.length) return;
+  if (vis.length === 1) map.setView([vis[0].lat, vis[0].lng], 16, { animate: false });
+  else map.fitBounds(L.latLngBounds(vis.map(p => [p.lat, p.lng])), { padding: [40, 40], maxZoom: 16, animate: false });
+  setTimeout(spread, 0);
+}
+
+/* filters */
+function applyFilters(fit) {
+  let shown = 0;
+  for (const p of PLACES) {
+    const ok = matches(p); if (ok) shown++;
+    const li = listEl.querySelector('.row[data-id="' + p.id + '"]'); if (li) li.hidden = !ok;
+    if (map) { const m = markers[p.id]; if (ok && !map.hasLayer(m)) m.addTo(map); if (!ok && map.hasLayer(m)) m.remove(); }
+  }
+  listEl.querySelectorAll(".grp").forEach(g => { g.hidden = !PLACES.some(p => p.day === g.dataset.day && matches(p)); });
+  listEl.querySelector(".empty").hidden = shown > 0;
+  if (state.sel && !matches(byId(state.sel))) deselect();
+  if (map) {
+    if (routeLine) { routeLine.remove(); routeLine = null; }
+    if (state.day !== "all") {
+      const pts = PLACES.filter(p => matches(p)).sort((a, b) => a.n - b.n).map(p => [p.lat, p.lng]);
+      if (pts.length > 1) routeLine = L.polyline(pts, { color: "#b85310", weight: 2, dashArray: "6 6", opacity: .7, interactive: false }).addTo(map);
+    }
+  }
+  updateChips();
+  if (fit) fitVisible(); else spread();
+  if (state.sel) markSel(state.sel);
+}
+
+/* selection */
+function markSel(id) {
+  listEl.querySelectorAll(".row.sel").forEach(li => { li.classList.remove("sel"); li.querySelector(".row-btn").removeAttribute("aria-current"); });
+  document.querySelectorAll(".pin.sel").forEach(el => el.classList.remove("sel"));
+  Object.values(markers).forEach(m => m.setZIndexOffset(0));
+  if (!id) return;
+  const li = listEl.querySelector('.row[data-id="' + id + '"]');
+  if (li) { li.classList.add("sel"); li.querySelector(".row-btn").setAttribute("aria-current", "true"); }
+  const el = pinEl(id); if (el) el.classList.add("sel");
+  if (markers[id]) markers[id].setZIndexOffset(1000);
+}
+function deselect() {
+  state.sel = null; markSel(null);
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+}
+const isDesktop = () => window.matchMedia("(min-width: 900px) and (orientation: landscape)").matches;
+function select(id, from) {
+  const p = byId(id); if (!p) return;
+  if (!matches(p)) { state.day = "all"; state.cat = "all"; applyFilters(false); }
+  state.sel = id; markSel(id);
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  const li = listEl.querySelector('.row[data-id="' + id + '"]');
+  if (from === "map") { if (li) li.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+  if (!isDesktop()) {
+    const f = document.getElementById("filters"), top = f.offsetTop + f.offsetHeight;
+    if (window.scrollY < top - 2) window.scrollTo({ top, behavior: "smooth" });
+  }
+  if (map) {
+    const m = markers[id];
+    const z = Math.max(map.getZoom() || 0, 16);
+    map.flyTo([p.lat, p.lng], z, { duration: .6 });
+    map.once("moveend", () => { spread(); markSel(id); m.openPopup(); });
+  }
+}
+
+/* boot */
+renderChips();
+renderList();
+initMap();
+applyFilters(true);
+if (map) {
+  const inv = () => { try { map.invalidateSize(); spread(); } catch (e) {} };
+  setTimeout(() => { inv(); fitVisible(); }, 60);
+  window.addEventListener("resize", inv);
+  const mq = window.matchMedia("(min-width: 900px) and (orientation: landscape)");
+  if (mq.addEventListener) mq.addEventListener("change", () => setTimeout(() => { inv(); fitVisible(); }, 50));
+}
+const h0 = (location.hash || "").slice(1);
+if (h0 && byId(h0)) setTimeout(() => select(h0, "hash"), 150);
+loadPhotos();
+</script>
+</body>
+</html>
