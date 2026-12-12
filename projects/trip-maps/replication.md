@@ -53,7 +53,7 @@ Success means: the user opens the file, taps any place in the list, the map flie
 ## 3. Prerequisites and accounts
 
 - To use the result: a browser. Nothing else.
-- To share it as a link: a free GitHub account or a free Netlify account (steps in section 5, step 8).
+- To share it: no account is needed. The simplest way is to send the HTML file itself (see section 8.3).
 - No API key, no card, no sign-up for the map itself.
 - **No personal data** (hard rule, details in section 12). Do not ask the user for, and do not put on the page: home address, phone numbers, email addresses, booking or confirmation codes, door or lock codes, passport or ID numbers, names of travel companions, or live location.
 
@@ -167,10 +167,9 @@ Follow these steps in order. Do all of it in one reply.
 
 **Step 8. Self-check, then answer.** Run the checklist in section 8 and fix everything that fails. Then reply in the format of section 8.3.
 
-**How the user publishes it for free** (put these steps in your final notes, short, in the user's language):
-- *GitHub Pages:* 1) github.com, New repository, a neutral name such as `my-trip-map`, Public. 2) "Add file", "Upload files", drop `index.html`, Commit. 3) Settings, Pages, Source "Deploy from a branch", Branch `main` and folder `/ (root)`, Save. 4) After about one minute the link is `https://USERNAME.github.io/my-trip-map/`.
-- *Netlify Drop:* 1) open `app.netlify.com/drop` and sign in. 2) Put `index.html` alone in a folder and drag the folder onto the page. 3) Copy the link it shows (you can rename the site in Site settings).
-- Send the link in WhatsApp. On an iPhone it opens in Safari. Anyone who has the link can see the page, so publish only places you are happy to share.
+**Sharing (do not volunteer hosting steps).** Do not put sharing or hosting instructions in your reply. Only if the user later asks for a link or how to share, explain, in their language, the simplest option that needs no account first: send the HTML file itself by WhatsApp or email, and the person who gets it opens it in a browser (Safari on iPhone, Chrome on a computer). Mention a hosting service that needs an account only if they want a permanent link, and say that it needs signing up.
+
+**Map background blocked (preview inside a chat).** Chat previews (Claude, ChatGPT and similar) often block map tiles and photos. The page must handle that, see section 6.6.
 
 ## 6. Key prompts and instruction files
 
@@ -293,6 +292,62 @@ function pinIcon(p) {
 
 (The sticky-mobile and grid-desktop pattern comes from real maps built for this prompt's author. The panel stays physically left because `body` is `direction:ltr`.)
 
+### 6.6 Tile failure overlay (preview inside a chat)
+
+Add this after the tile layer is created. It must never break the rest of the page: wrap it in try/catch.
+
+~~~html
+<div id="tileWarn" hidden dir="auto">
+  <p id="tileWarnText"></p>
+  <button type="button" id="tileWarnDl"></button>
+  <button type="button" id="tileWarnClose" aria-label="close">✕</button>
+</div>
+~~~
+
+~~~css
+#mapwrap { position: relative; }            /* keep the existing positioning rules */
+#tileWarn { position: absolute; z-index: 1200; left: 12px; right: 12px; top: 12px; max-width: 420px; margin: 0 auto;
+  background: rgba(255,255,255,.97); color: #1d1b19; border: 1px solid #e0d8cc; border-radius: 14px; padding: 12px 40px 12px 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18); font-size: 14px; line-height: 1.4; }
+#tileWarn[hidden] { display: none; }
+#tileWarn p { margin: 0 0 8px; }
+#tileWarn button { font: inherit; cursor: pointer; }
+#tileWarnDl { background: #1d6fa5; color: #fff; border: 0; border-radius: 10px; padding: 10px 14px; min-height: 44px; font-weight: 700; }
+#tileWarnClose { position: absolute; top: 6px; inset-inline-end: 8px; background: none; border: 0; font-size: 16px; color: #6b665f; min-width: 32px; min-height: 32px; }
+~~~
+
+~~~js
+(function watchTiles(tiles) {
+  try {
+    const he = TRIP.lang === "he";
+    const box = document.getElementById("tileWarn");
+    document.getElementById("tileWarnText").textContent = he
+      ? "התצוגה המקדימה כאן חוסמת את המפה. הורידו את הקובץ ופתחו אותו בדפדפן כדי לראות אותה."
+      : "This preview blocks the map background. Download the file and open it in a browser to see the map.";
+    document.getElementById("tileWarnDl").textContent = he ? "הורדת הקובץ" : "Download the file";
+    let loaded = 0, failed = 0, done = false;
+    const show = () => { if (!done) { done = true; box.hidden = false; } };
+    tiles.on("tileload", () => { loaded++; done = true; box.hidden = true; });
+    tiles.on("tileerror", () => { failed++; if (loaded === 0 && failed >= 2) show(); });
+    setTimeout(() => { if (loaded === 0) show(); }, 4000);          // nothing loaded in 4 s
+    document.getElementById("tileWarnClose").addEventListener("click", () => { box.hidden = true; });
+    document.getElementById("tileWarnDl").addEventListener("click", () => {
+      try {
+        const clone = document.documentElement.cloneNode(true);      // save the page without the warning
+        const w = clone.querySelector("#tileWarn"); if (w) w.remove();
+        const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = "trip-map.html";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      } catch (e) { /* ignore */ }
+    });
+  } catch (e) { /* ignore */ }
+})(tileLayerInstance);   // pass the L.tileLayer(...) instance you created
+~~~
+
+Rules: the overlay sits on top of the map only, never covers the list or the filters, and never blocks the pins except where the card itself is (the card can be closed with ✕). Markers, list, filters, popups and Google links keep working when tiles fail. If the Leaflet library itself is missing, keep the existing "map needs internet" note.
+
 ### 6.5 Output instruction for you (the assistant)
 
 Return the complete file. Never write "…", "rest of the code here", or "same as before". If your reply would be cut off, shorten the CSS and comments, not the data or the logic.
@@ -344,6 +399,10 @@ Input handling:
 0a. If no places were given (template missing, empty or only placeholders), the reply is a short warm question in the user's language, at most 4 lines, with no code, no template and no pipe format.
 0b. If the places were given in free form, every place the user mentioned is on the map, in their order, with city, category and day inferred only where obvious, and the reply never asks for the pipe format.
 
+Preview and reply:
+0c. The page contains the tile-failure overlay from section 6.6 (detects tile errors or no tile loaded within about 4 seconds, shows the message and a download button that saves the page itself), and the list, pins, filters and Google links keep working when tiles are blocked.
+0d. Your chat reply starts with the preview warning line, contains the one sharing line, and contains no hosting steps and names no hosting service.
+
 Count and data:
 1. The number of markers equals the number of places the user listed, and no place was added, dropped, merged or renamed.
 2. Marker numbers are 1..N, unique, equal to the list badge numbers, and stay the same while filtering.
@@ -383,10 +442,16 @@ Layout:
 ### 8.3 Final answer format
 
 1. The complete `index.html` in ONE fenced code block (or written to `index.html` if you have file tools), and nothing else inside it.
-2. Then at most 10 short lines in the user's language: how to open it, what you could not verify (list those places), anything you removed because it was personal, and the free publishing steps from section 5.
+2. Then a short reply in the user's language, at most 6 lines:
+   - The FIRST line must say plainly that inside the chat preview (Claude, ChatGPT and similar) the map background and the photos may not load, and that they should download the file and open it in a browser (Safari on iPhone, Chrome on a computer) to see the full map. Hebrew: "שימו לב: בתצוגה המקדימה בתוך הצ'אט ייתכן שרקע המפה והתמונות לא ייטענו. הורידו את הקובץ ופתחו אותו בדפדפן (Safari באייפון, Chrome במחשב) כדי לראות את המפה המלאה."
+   - Then, only if relevant: what you could not verify (list those places), and anything you removed because it was personal.
+   - Then this ONE line about sharing, and nothing more about sharing: "רוצים קישור לשיתוף? בקשו ואסביר צעד אחר צעד, גם בלי חשבון באתר כלשהו." (in English: "Want a link to share? Ask and I'll explain step by step, even without an account on any site.")
+   - Do not give hosting or publishing steps, and do not name any hosting service, unless the user asks.
 3. Do not add a long explanation, and do not repeat the code.
 
 ## 9. Known pitfalls and fixes
+
+- **Grey map inside a chat preview.** The preview blocks tile images. Fix: the overlay of section 6.6 tells the user to download the file and open it in a browser, and the reply's first line says the same.
 
 - **Map is a grey box.** The map container has no height, or Leaflet CSS is missing. Fix: link the Leaflet CSS, give `#map` an explicit height, call `invalidateSize()` after layout.
 - **Markers in the ocean or in another country.** `lat` and `lng` are swapped, or a lookalike city was used. Fix: lat first, and test each against the city.
@@ -405,8 +470,8 @@ Layout:
 
 ## 10. Cost and time
 
-- Cost: free. No API key, no paid service. A static file on GitHub Pages or Netlify is free.
-- Time: one reply from the assistant (a few minutes), then about five minutes to publish. Adding a place later means adding one line to the `PLACES` array.
+- Cost: free. No API key, no paid service. Sharing the file itself costs nothing.
+- Time: one reply from the assistant (a few minutes), then about five minutes to open and check it. Adding a place later means adding one line to the `PLACES` array.
 
 ## 11. Variations and next ideas
 
