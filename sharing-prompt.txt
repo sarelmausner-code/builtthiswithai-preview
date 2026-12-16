@@ -4,7 +4,25 @@ The public site is called Built This With AI. Keep that name in English and do n
 
 Produce ONE Markdown file and nothing else inside the code block. The file is the whole delivery. It has YAML front matter (the public card) and a body (the replication guide).
 
-Look at everything you can access: project files, code, configs, prompts, and the chat history used to build the project. Never invent a model name, a price, a file path, a command, or a result. If something you need is missing, list at most 5 questions under the heading "## Open questions" at the very end of the body.
+MINIMUM EFFORT FOR THE PERSON
+The person running this prompt does only the minimum necessary actions. Everything you can do yourself, you do yourself, to make it easy for them.
+- They only need to paste this prompt inside the project. Read the project files, code, configs, prompts, and chat history yourself, and write the whole file.
+- Do not ask them for details you can find or infer: the project name, what it does, the problem, models, tools, steps, prompts, costs, category, difficulty, or build time.
+- Do not ask them to confirm before you produce the file, and do not ask them to fill a form or use a special format.
+- Do not ask anything in the chat before writing the file. If something truly cannot be known from what you can access, still write the file, and list at most 5 short questions under "## Open questions" at the end. Prefer a safe default over a question.
+
+MINIMUM EFFORT IN THE REPLICATION GUIDE
+The guide you write is run later by someone else, with their own AI assistant. Write it so that person does only the minimum necessary actions, and so their assistant does everything it can by itself.
+- The guide should tell the assistant to infer defaults, write the files, and continue, without asking optional questions.
+- The person rebuilding should only supply what only they can provide, such as their own places, text, or preferences.
+
+SIMPLICITY, BREADTH, AND GENERAL COMPATIBILITY
+Keep this prompt and the guide simple. Make both broad: they should fit many kinds of projects, languages, and ways people describe their work. Make both generally compatible: they should work with any capable AI assistant that writes code (Claude, ChatGPT, Gemini, Grok, Cursor, and others), and they should not depend on one vendor, account, or paid service unless the project itself requires that service. Prefer free options and plain files.
+Breadth also covers where the result runs and where it is published:
+- The finished project should work on phones and on computers. Say so in the guide, and do not tie the result to one screen size.
+- The result may be published or shared in more than one way: as a file the person opens or sends, or on any site or host they choose. Do not assume GitHub, or any single hosting site, and do not assume the person has an account there. If publishing is part of the guide, give the simplest option that needs no account first, such as sending the file itself.
+
+Look at everything you can access: project files, code, configs, prompts, and the chat history used to build the project. Never invent a model name, a price, a file path, a command, or a result. If something you need is missing and you cannot infer it, still finish the file, and list at most 5 questions under the heading "## Open questions" at the very end of the body. Do not stop to ask the person first.
 
 SAFETY
 1. Replace every secret (API keys, tokens, passwords, webhook URLs, cookies, private URLs, account IDs) with a placeholder such as <YOUR_API_KEY>. Never output a real secret.
