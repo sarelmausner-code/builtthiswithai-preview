@@ -88,6 +88,14 @@ python3 -m http.server 8101
 
 Expected result: local server listens on `http://localhost:8101` and serves the app with HTTP 200 and zero console errors.
 
+Step 4. Goal: check with the user right after building and improve the result from their answers.
+Rule for the assistant: right after building and verifying the project, ask the user exactly these two questions, in the user's language, and nothing else:
+1. Does it work? If not, write what is not right.
+2. What would you like to add or change so it fits you?
+In Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?"
+When the user answers, fix what is not right first, then make their changes, and give the full updated result again.
+Expected result: the user receives the working project followed immediately by those two questions, and any fixes or changes are applied in the next reply.
+
 ## 6. Key prompts and instruction files
 
 Paste this prompt into your AI coding assistant inside `flour-hour-app/`:
@@ -102,6 +110,7 @@ Paste this prompt into your AI coding assistant inside `flour-hour-app/`:
 >    - **Set Ready Time** (work backwards): user picks when they want the bread ready to eat, and the app calculates backwards when to start every step.
 > 4. Display the timeline with Time, Step Name, Duration, and interactive Edit / Delete controls for each step, plus an "Add Step" button and "Save as New Recipe" button persisted in `localStorage`.
 > 5. Style it cleanly with warm cream/slate tones, generous touch targets (at least 44px height for buttons/inputs), and a responsive layout that has zero horizontal overflow at 390px width (iPhone Safari) and looks crisp at 1280×800 desktop.
+> 6. **After building:** Right after building and verifying the app, end your reply with exactly these two questions in the user's language (in Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?") and nothing else. When the user answers, fix what is not right first, then make their changes, and return the full updated result again.
 
 ## 7. Configuration and placeholders
 

@@ -85,6 +85,14 @@ python3 -m http.server 8102
 
 Expected result: `http://localhost:8102` returns HTTP 200 with zero console errors.
 
+Step 4. Goal: check with the user right after building and improve the result from their answers.
+Rule for the assistant: right after building and verifying the project, ask the user exactly these two questions, in the user's language, and nothing else:
+1. Does it work? If not, write what is not right.
+2. What would you like to add or change so it fits you?
+In Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?"
+When the user answers, fix what is not right first, then make their changes, and give the full updated result again.
+Expected result: the user receives the working project followed immediately by those two questions, and any fixes or changes are applied in the next reply.
+
 ## 6. Key prompts and instruction files
 
 Paste this prompt into your AI coding assistant inside `compare-pdfs-app/`:
@@ -100,6 +108,7 @@ Paste this prompt into your AI coding assistant inside `compare-pdfs-app/`:
 >    - Include a top summary bar (e.g., "Compared 3 pages — 1 page has differences") and a toggle "Show only pages with differences".
 > 4. Display a clear privacy note ("All processing happens locally in your browser; files are never uploaded").
 > 5. Make the layout responsive: 3-column grid (PDF 1 | PDF 2 | Differences) on desktop (1280×800), stacking cleanly into a readable single-column view with zero horizontal overflow on mobile (390×844 iPhone Safari).
+> 6. **After building:** Right after building and verifying the app, end your reply with exactly these two questions in the user's language (in Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?") and nothing else. When the user answers, fix what is not right first, then make their changes, and return the full updated result again.
 
 ## 7. Configuration and placeholders
 

@@ -123,6 +123,14 @@ cd character-pipeline && python3 qa_check.py out/reports/latest.json
 
 Expected result: the script prints PASS or FAIL. On PASS, a person still looks at the image and moves it to `out/approved/` or `out/rejected/`. The script must not send messages.
 
+Step 7. Goal: check with the user right after building and improve the result from their answers.
+Rule for the assistant: right after building and verifying the project, ask the user exactly these two questions, in the user's language, and nothing else:
+1. Does it work? If not, write what is not right.
+2. What would you like to add or change so it fits you?
+In Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?"
+When the user answers, fix what is not right first, then make their changes, and give the full updated result again.
+Expected result: the user receives the working project followed immediately by those two questions, and any fixes or changes are applied in the next reply.
+
 ## 6. Key prompts and instruction files
 
 `character-sheet.json`:

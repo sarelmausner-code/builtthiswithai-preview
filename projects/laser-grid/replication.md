@@ -88,6 +88,14 @@ python3 -m http.server 8103
 
 Expected result: `http://localhost:8103` returns HTTP 200 with zero console errors.
 
+Step 4. Goal: check with the user right after building and improve the result from their answers.
+Rule for the assistant: right after building and verifying the project, ask the user exactly these two questions, in the user's language, and nothing else:
+1. Does it work? If not, write what is not right.
+2. What would you like to add or change so it fits you?
+In Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?"
+When the user answers, fix what is not right first, then make their changes, and give the full updated result again.
+Expected result: the user receives the working project followed immediately by those two questions, and any fixes or changes are applied in the next reply.
+
 ## 6. Key prompts and instruction files
 
 Paste this prompt into your AI coding assistant inside `laser-grid-app/`:
@@ -107,6 +115,7 @@ Paste this prompt into your AI coding assistant inside `laser-grid-app/`:
 > 4. **Daily Puzzle:** Include a Daily tab with a date-seeded solvable puzzle and 3 modes: Standard, Speed (live timer that stops on 3-star solve), and Hardcore (simplified version compared to the original: laser starts disabled/off until the user clicks "Fire Laser" to test their mirror setup).
 > 5. **Visuals & audio:** Render crisp glowing SVG/Canvas laser beams over a dark atmospheric grid, add subtle Web Audio API click/chime sounds with a Mute button, and save completed levels and best Speed time in `localStorage`.
 > 6. **Responsive:** Must fit cleanly on desktop (1280×800) and mobile iPhone Safari (390×844) with zero horizontal scroll, large touchable grid tiles, and visible Retry / Levels / Daily controls.
+> 7. **After building:** Right after building and verifying the app, end your reply with exactly these two questions in the user's language (in Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?") and nothing else. When the user answers, fix what is not right first, then make their changes, and return the full updated result again.
 
 ## 7. Configuration and placeholders
 

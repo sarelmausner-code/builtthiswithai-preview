@@ -121,6 +121,14 @@ Put only files you have the right to process in that folder. The README lists PD
 
 Docker, as the README states it: copy the env example to `.env`, add keys, then `docker compose up --build`. The README says that default compose file starts the Python server on port 8000 and a frontend on port 3000. [CAUTION] A run can spend money.
 
+Step 6. Goal: check with the user right after building and improve the result from their answers.
+Rule for the assistant: right after building and verifying the project, ask the user exactly these two questions, in the user's language, and nothing else:
+1. Does it work? If not, write what is not right.
+2. What would you like to add or change so it fits you?
+In Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?"
+When the user answers, fix what is not right first, then make their changes, and give the full updated result again.
+Expected result: the user receives the working project followed immediately by those two questions, and any fixes or changes are applied in the next reply.
+
 ## 6. Key prompts and instruction files
 
 N/A - prompts and agent code stay in the upstream repository. Do not paste them into a republication. The docs index is https://docs.gptr.dev/docs/gpt-researcher/getting-started.

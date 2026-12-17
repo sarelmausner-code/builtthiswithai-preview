@@ -117,6 +117,14 @@ Use a page you created, not a copyrighted design you do not have rights to copy.
 
 Docker is also documented in the README (`docker compose up -d --build` after a `.env` in the repo root). Prefer the README's current Docker section if you take that path. [CAUTION] A build that calls a model can spend money.
 
+Step 5. Goal: check with the user right after building and improve the result from their answers.
+Rule for the assistant: right after building and verifying the project, ask the user exactly these two questions, in the user's language, and nothing else:
+1. Does it work? If not, write what is not right.
+2. What would you like to add or change so it fits you?
+In Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?"
+When the user answers, fix what is not right first, then make their changes, and give the full updated result again.
+Expected result: the user receives the working project followed immediately by those two questions, and any fixes or changes are applied in the next reply.
+
 ## 6. Key prompts and instruction files
 
 N/A - the prompts live in the upstream repository. They are not pasted here. Read them in the clone, under the license.
