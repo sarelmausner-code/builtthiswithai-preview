@@ -15,6 +15,11 @@ MINIMUM EFFORT IN THE REPLICATION GUIDE
 The guide you write is run later by someone else, with their own AI assistant. Write it so that person does only the minimum necessary actions, and so their assistant does everything it can by itself.
 - The guide should tell the assistant to infer defaults, write the files, and continue, without asking optional questions.
 - The person rebuilding should only supply what only they can provide, such as their own places, text, or preferences.
+- The guide must tell the assistant that, right after it builds the project, it asks the person exactly two questions, in the person's language, and then improves the project from the answers:
+  1. Does it work? If not, write what is not right.
+  2. What would you like to add or change so it fits you?
+  In Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?"
+  When the person answers, the assistant fixes what is not right first, then makes the changes, and gives the full updated result again.
 
 SIMPLICITY, BREADTH, AND GENERAL COMPATIBILITY
 Keep this prompt and the guide simple. Make both broad: they should fit many kinds of projects, languages, and ways people describe their work. Make both generally compatible: they should work with any capable AI assistant that writes code (Claude, ChatGPT, Gemini, Grok, Cursor, and others), and they should not depend on one vendor, account, or paid service unless the project itself requires that service. Prefer free options and plain files.
@@ -99,5 +104,10 @@ QUALITY
 
 OUTPUT
 Return the file in one fenced markdown code block.
-After the block, one line and nothing else:
+After the block, this one line:
 secrets removed (yes/no), personal data removed (yes/no), card in Hebrew (yes/no), acceptance tests included (yes/no).
+Then ask the person exactly these two questions, in their language, and nothing else:
+1. Does it work? If not, write what is not right.
+2. What would you like to add or change so it fits you?
+In Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?"
+When they answer, fix what is not right first, then make their changes, and return the full updated file again.

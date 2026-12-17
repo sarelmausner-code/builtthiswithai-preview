@@ -401,7 +401,7 @@ Input handling:
 
 Preview and reply:
 0c. The page contains the tile-failure overlay from section 6.6 (detects tile errors or no tile loaded within about 4 seconds, shows the message and a download button that saves the page itself), and the list, pins, filters and Google links keep working when tiles are blocked.
-0d. Your chat reply starts with the preview warning line, contains the one sharing line, and contains no hosting steps and names no hosting service.
+0d. Your chat reply starts with the preview warning line, contains the one sharing line, ends with the two questions of section 8.3, and contains no hosting steps and names no hosting service.
 
 Count and data:
 1. The number of markers equals the number of places the user listed, and no place was added, dropped, merged or renamed.
@@ -442,11 +442,15 @@ Layout:
 ### 8.3 Final answer format
 
 1. The complete `index.html` in ONE fenced code block (or written to `index.html` if you have file tools), and nothing else inside it.
-2. Then a short reply in the user's language, at most 6 lines:
+2. Then a short reply in the user's language, at most 9 lines:
    - The FIRST line must say plainly that inside the chat preview (Claude, ChatGPT and similar) the map background and the photos may not load, and that they should download the file and open it in a browser (Safari on iPhone, Chrome on a computer) to see the full map. Hebrew: "שימו לב: בתצוגה המקדימה בתוך הצ'אט ייתכן שרקע המפה והתמונות לא ייטענו. הורידו את הקובץ ופתחו אותו בדפדפן (Safari באייפון, Chrome במחשב) כדי לראות את המפה המלאה."
    - Then, only if relevant: what you could not verify (list those places), and anything you removed because it was personal.
    - Then this ONE line about sharing, and nothing more about sharing: "רוצים קישור לשיתוף? בקשו ואסביר צעד אחר צעד, גם בלי חשבון באתר כלשהו." (in English: "Want a link to share? Ask and I'll explain step by step, even without an account on any site.")
    - Do not give hosting or publishing steps, and do not name any hosting service, unless the user asks.
+   - End the reply with exactly these two questions, in the user's language:
+     1. "זה עובד? אם לא, כתבו מה לא טוב." (Does it work? If not, write what is not right.)
+     2. "מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?" (What would you like to add or change so it fits you?)
+   - When the user answers, fix what is not right first, then make their changes, and send the full updated `index.html` again in the same reply format.
 3. Do not add a long explanation, and do not repeat the code.
 
 ## 9. Known pitfalls and fixes
