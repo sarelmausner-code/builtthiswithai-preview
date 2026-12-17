@@ -279,6 +279,7 @@ textarea { min-height: 140px; resize: vertical; }
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: top center;
   background: #f3f3f3;
 }
 .gallery figcaption { padding: 0.55rem 0 0; color: var(--muted); }
@@ -336,6 +337,7 @@ textarea { min-height: 140px; resize: vertical; }
 .md table { width: 100%; border-collapse: collapse; }
 .md th, .md td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.2rem; text-align: start; vertical-align: top; }
 .table-wrap { overflow-x: auto; }
+.md td code, .md th code { overflow-wrap: anywhere; white-space: normal; word-break: break-word; }
 
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
 .steps > li, .prompt-box, .prompt-box pre { min-width: 0; max-width: 100%; }

@@ -81,7 +81,6 @@ character-pipeline/
   prompts/generate.txt
   prompts/qa.txt
   qa_check.py
-  README.md
 ```
 
 ## 5. Build steps
@@ -119,7 +118,7 @@ Step 6. Goal: accept or reject with the local checker plus a person.
 Command:
 
 ```bash
-python qa_check.py out/reports/latest.json
+cd character-pipeline && python3 qa_check.py out/reports/latest.json
 ```
 
 Expected result: the script prints PASS or FAIL. On PASS, a person still looks at the image and moves it to `out/approved/` or `out/rejected/`. The script must not send messages.
@@ -184,11 +183,12 @@ raise SystemExit(0 if not errors else 1)
 | `<YOUR_IMAGE_API_KEY>` | that model's key | the vendor's key page |
 | `<YOUR_IDENTITY_TOOL>` | a character-reference or face tool you are allowed to use | the tool's own docs |
 | `<YOUR_VISION_MODEL>` | a model that can look at an image and return JSON | the same vendor or another one |
+| `<YOUR_MESSAGING_CHANNEL>` | Messaging channel or destination ID used only for manual sending after approval | your messaging app or bot settings |
 | `<YOUR_MESSAGING_TOKEN>` | only if you enable sending | the channel you control |
 
 ## 8. Acceptance tests
 
-Given the example character sheet and a QA JSON whose eye_color is "blue", when you run `python qa_check.py` on it, then the process exits with FAIL eye_color and does not write to `out/approved/`.
+Given the example character sheet and a QA JSON whose eye_color is "blue", when you run `python3 qa_check.py` on it, then the process exits with FAIL eye_color and does not write to `out/approved/`.
 
 Given a QA JSON with hands set to 3, when you run the checker, then it fails on hands.
 

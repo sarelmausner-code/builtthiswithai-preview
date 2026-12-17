@@ -135,5 +135,69 @@
     "credit_mode": "pending",
     "draft": true,
     "path": "/builtthiswithai-preview/projects/recipe-interview/"
+  },
+  {
+    "slug": "flour-hour",
+    "name": "Flour Hour — מתכנן זמנים לאפיית לחם ומחמצת",
+    "one_liner": "בוחרים מתכון ללחם או מחמצת ומקבלים לו״ז מדויק לכל שלב, קדימה משעת התחלה או אחורה משעת האפייה.",
+    "category": "בית ומשפחה",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "Claude Code",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "verification_status": "נבדק",
+    "credit_mode": "full_name",
+    "draft": false,
+    "path": "/builtthiswithai-preview/projects/flour-hour/"
+  },
+  {
+    "slug": "compare-pdfs",
+    "name": "Compare PDFs — השוואת שני קובצי PDF בדפדפן",
+    "one_liner": "גוררים שני קובצי PDF לדפדפן ומקבלים השוואה עמוד-מול-עמוד עם סימון חזותי של כל שינוי, בלי להעלות קבצים לשרת.",
+    "category": "פרודוקטיביות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "Claude Artifacts",
+      "HTML",
+      "JavaScript",
+      "PDF.js"
+    ],
+    "difficulty": "קל",
+    "build_time": "עד שעה",
+    "verification_status": "נבדק",
+    "credit_mode": "full_name",
+    "draft": false,
+    "path": "/builtthiswithai-preview/projects/compare-pdfs/"
+  },
+  {
+    "slug": "laser-grid",
+    "name": "Laser Grid — משחק חשיבה של לייזרים, מראות ופורטלים",
+    "one_liner": "משחק פאזל בדפדפן שבו מכוונים קרני לייזר למטרות באמצעות מראות, מפצלי קרן ופורטלים, כולל אתגרים יומיים.",
+    "category": "כיף ומשחקים",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "Claude Code",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Web Audio API"
+    ],
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/builtthiswithai-preview/projects/laser-grid/"
   }
 ]

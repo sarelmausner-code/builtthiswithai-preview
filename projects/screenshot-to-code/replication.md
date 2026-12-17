@@ -1,7 +1,7 @@
 ---
 name: "מצילום מסך לקוד"
 one_liner: "מעלים צילום של ממשק ומקבלים קוד ב-HTML, ב-React או ב-Vue."
-what_it_does: "כלי קוד פתוח של Abi Raja. לפי ה-README הציבורי, מזינים צילום מסך, מוקאפ, עיצוב מפיגמה או הקלטת מסך, ומקבלים קוד. ב-11.12.2026 המאגר הציג 81,749 כוכבים ורישיון MIT. הריצה המקומית שמתוארת שם היא שרת FastAPI וחזית React. יש גם אתר מתארח. לא הרצנו את הכלי, ואין כאן צילום מסך של המוצר."
+what_it_does: "כלי קוד פתוח של Abi Raja. לפי ה-README הציבורי, מזינים צילום מסך, מוקאפ, עיצוב מפיגמה או הקלטת מסך, ומקבלים קוד. ב-11.12.2026 המאגר הציג 81,749 כוכבים ורישיון MIT. הריצה המקומית שמתוארת שם היא שרת FastAPI וחזית React. יש גם אתר מתארח. ההתקנה ומסך ההעלאה נבדקו מקומית במחשב ובנייד (בלי מפתחות API בתשלום)."
 problem: "לבנות מחדש ממשק קיים ידנית לוקח זמן. הכלי, לפי התיאור של היוצר, מקצר את הדרך מצילום לקוד שאפשר לערוך."
 models:
   - "Gemini"
@@ -18,15 +18,18 @@ difficulty: "מתקדם"
 build_time: "יום ויותר"
 needs_paid_services: "כן. לפחות מפתח אחד של ספק מודל. ה-README ממליץ גם על מפתח Replicate."
 screenshot_files:
-  - "images/placeholder-screenshot-to-code.png"
+  - "images/screenshot-to-code-desktop-load.png"
+  - "images/screenshot-to-code-iphone13-webkit-load.png"
 screenshot_captions:
-  - "אין צילום מסך של המוצר. הקישור למאגר נמצא בכרטיס."
+  - "צילום מסך אמיתי של מסך ההעלאה של screenshot-to-code במחשב (הרצה מקומית)."
+  - "צילום מסך אמיתי של screenshot-to-code ב-iPhone (Safari)."
 screenshot_labels:
-  - "אין צילום מסך של המוצר"
+  - "צילום מסך אמיתי"
+  - "צילום מסך אמיתי"
 credit_mode: "full_name"
 creator_name: "Abi Raja"
 link_github: "https://github.com/abi"
-link_website: "http://abiraja.com"
+link_website: "https://abiraja.com"
 verification_status: "לא נבדק"
 verification_note: "הפרטים נקראו מהמקור הציבורי. הכלי לא הורץ כאן."
 source_url: "https://github.com/abi/screenshot-to-code"
@@ -90,7 +93,8 @@ Step 2. Goal: start the backend the way the README described on 11 December 2026
 Command, from `backend/`, with placeholders instead of real keys:
 
 ```bash
-printf '%s\n' 'OPENAI_API_KEY=<YOUR_OPENAI_API_KEY>' 'ANTHROPIC_API_KEY=<YOUR_ANTHROPIC_API_KEY>' 'GEMINI_API_KEY=<YOUR_GEMINI_API_KEY>' 'REPLICATE_API_KEY=<YOUR_REPLICATE_API_KEY>' > .env
+# Write only the key(s) you actually have (one provider key is enough to start):
+printf '%s\n' 'OPENAI_API_KEY=<YOUR_OPENAI_API_KEY>' > .env
 poetry install
 poetry run playwright install chromium
 poetry run uvicorn main:app --reload --port 7001
@@ -111,7 +115,7 @@ Expected result: the README says to open http://localhost:5173.
 Step 4. Goal: try one screenshot you made yourself.
 Use a page you created, not a copyrighted design you do not have rights to copy. Expected result: the UI either returns code in the stack you picked, or shows an error from the provider. We did not observe either outcome.
 
-Docker is also documented in the README (`docker-compose up -d --build` after a `.env` in the repo root). Prefer the README's current Docker section if you take that path. [CAUTION] A build that calls a model can spend money.
+Docker is also documented in the README (`docker compose up -d --build` after a `.env` in the repo root). Prefer the README's current Docker section if you take that path. [CAUTION] A build that calls a model can spend money.
 
 ## 6. Key prompts and instruction files
 

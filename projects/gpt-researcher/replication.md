@@ -16,11 +16,14 @@ difficulty: "מתקדם"
 build_time: "כמה שעות"
 needs_paid_services: "כן. מפתח למודל, ומפתח חיפוש. ה-README מדבר על עלות לדוח. לא מדדנו אותה."
 screenshot_files:
-  - "images/placeholder-gpt-researcher.png"
+  - "images/gpt-researcher-desktop-load.png"
+  - "images/gpt-researcher-iphone13-webkit-load.png"
 screenshot_captions:
-  - "אין צילום מסך של המוצר. הקישור למאגר נמצא בכרטיס."
+  - "צילום מסך אמיתי של מסך הפתיחה של GPT Researcher במחשב (הרצה מקומית)."
+  - "צילום מסך אמיתי של GPT Researcher ב-iPhone (Safari)."
 screenshot_labels:
-  - "אין צילום מסך של המוצר"
+  - "צילום מסך אמיתי"
+  - "צילום מסך אמיתי"
 credit_mode: "full_name"
 creator_name: "Assaf Elovic"
 link_github: "https://github.com/assafelovic"
@@ -136,7 +139,7 @@ N/A - prompts and agent code stay in the upstream repository. Do not paste them 
 
 Given the clone, when you open the license file, then it is Apache License 2.0.
 
-Given empty or placeholder keys, when you start a research run, then the app fails with a configuration or authentication error and does not pretend to have sources.
+Given empty or placeholder keys, when you start a research run, then the UI stays on "Gathering information..." without fabricating sources, and the authentication error appears in the server log.
 
 Given valid keys and the server from step 3, when you submit a short public question, then a report comes back with sources or the UI shows a progress error. This was not executed for this card.
 
@@ -145,6 +148,9 @@ Given `DOC_PATH` pointing at an empty folder, when you choose local documents, t
 Given the cost sentences on this card, when you open the project's cost page linked from the README, then you treat that page as newer than this file if the numbers differ.
 
 ## 9. Known pitfalls and fixes
+
+- **Dummy/invalid API keys in UI:** When running with placeholder keys, the browser UI stays on "Gathering information..." instead of showing an inline alert; check the backend server log to see the authentication error.
+- **Mobile header overlap:** On narrow mobile viewports (such as iPhone), the Status and History buttons can overlap the page title.
 
 We did not hit these ourselves. They follow from the public docs:
 
