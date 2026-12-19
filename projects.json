@@ -17,7 +17,7 @@
     "verification_status": "לא נבדק",
     "credit_mode": "full_name",
     "draft": false,
-    "path": "/builtthiswithai-preview/projects/character-images/"
+    "path": "/projects/character-images/"
   },
   {
     "slug": "trip-maps",
@@ -36,7 +36,7 @@
     "verification_status": "נבדק",
     "credit_mode": "full_name",
     "draft": false,
-    "path": "/builtthiswithai-preview/projects/trip-maps/"
+    "path": "/projects/trip-maps/"
   },
   {
     "slug": "screenshot-to-code",
@@ -59,7 +59,7 @@
     "verification_status": "לא נבדק",
     "credit_mode": "full_name",
     "draft": false,
-    "path": "/builtthiswithai-preview/projects/screenshot-to-code/"
+    "path": "/projects/screenshot-to-code/"
   },
   {
     "slug": "gpt-researcher",
@@ -80,7 +80,7 @@
     "verification_status": "לא נבדק",
     "credit_mode": "full_name",
     "draft": false,
-    "path": "/builtthiswithai-preview/projects/gpt-researcher/"
+    "path": "/projects/gpt-researcher/"
   },
   {
     "slug": "houseplant-manager",
@@ -98,7 +98,7 @@
     "verification_status": "לא נבדק",
     "credit_mode": "full_name",
     "draft": true,
-    "path": "/builtthiswithai-preview/projects/houseplant-manager/"
+    "path": "/projects/houseplant-manager/"
   },
   {
     "slug": "gym-together",
@@ -116,7 +116,7 @@
     "verification_status": "לא נבדק",
     "credit_mode": "pending",
     "draft": true,
-    "path": "/builtthiswithai-preview/projects/gym-together/"
+    "path": "/projects/gym-together/"
   },
   {
     "slug": "recipe-interview",
@@ -134,7 +134,7 @@
     "verification_status": "לא נבדק",
     "credit_mode": "pending",
     "draft": true,
-    "path": "/builtthiswithai-preview/projects/recipe-interview/"
+    "path": "/projects/recipe-interview/"
   },
   {
     "slug": "flour-hour",
@@ -155,7 +155,7 @@
     "verification_status": "נבדק",
     "credit_mode": "full_name",
     "draft": false,
-    "path": "/builtthiswithai-preview/projects/flour-hour/"
+    "path": "/projects/flour-hour/"
   },
   {
     "slug": "compare-pdfs",
@@ -176,7 +176,7 @@
     "verification_status": "נבדק",
     "credit_mode": "full_name",
     "draft": false,
-    "path": "/builtthiswithai-preview/projects/compare-pdfs/"
+    "path": "/projects/compare-pdfs/"
   },
   {
     "slug": "laser-grid",
@@ -198,6 +198,6 @@
     "verification_status": "נבדק",
     "credit_mode": "display_name",
     "draft": false,
-    "path": "/builtthiswithai-preview/projects/laser-grid/"
+    "path": "/projects/laser-grid/"
   }
 ]
