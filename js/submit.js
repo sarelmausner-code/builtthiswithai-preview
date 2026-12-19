@@ -72,7 +72,6 @@ function consent() {
   return {
     ownership: document.getElementById("c-own").checked,
     publication: document.getElementById("c-pub").checked,
-    noSecrets: document.getElementById("c-clean").checked,
   };
 }
 

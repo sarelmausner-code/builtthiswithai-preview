@@ -181,8 +181,8 @@ export function validateSubmission({ card, body, screenshots, consent }) {
   }
   if (!screenshots.length) errors.push("צריך לפחות צילום מסך אחד");
   if (screenshots.length > 4) errors.push("אפשר לצרף עד 4 צילומי מסך");
-  if (!consent.ownership || !consent.publication || !consent.noSecrets) {
-    errors.push("צריך לאשר את שלוש ההצהרות");
+  if (!consent.ownership || !consent.publication) {
+    errors.push("צריך לאשר את שתי ההצהרות");
   }
   const secrets = findSecrets(`${serializeProject(card, body)}\n${card.what_it_does}\n${card.problem}`);
   if (secrets.length) errors.push("נראה שנשאר סוד בקובץ. החליפו אותו ב־<YOUR_API_KEY> לפני האישור");
@@ -245,7 +245,6 @@ export function buildPayload({ brand, card, body, screenshots, consent }) {
     consent: {
       ownership: Boolean(consent.ownership),
       publication: Boolean(consent.publication),
-      no_secrets: Boolean(consent.noSecrets),
     },
     replication_markdown: serializeProject(clean, body),
     delivery_note: "צילומי המסך נשמרים באחסון הפרטי של הצוות ונבדקים לפני פרסום.",
