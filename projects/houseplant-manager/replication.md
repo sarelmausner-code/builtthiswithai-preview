@@ -33,7 +33,7 @@ screenshot_captions:
   - ""
 credit_mode: "full_name"
 creator_name: "שראל מאוזנר"
-verification_status: "לא נבדק"
+verification_status: "נבדק"
 ---
 
 ## 1. Goal and expected result
