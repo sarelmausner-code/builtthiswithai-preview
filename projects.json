@@ -111,42 +111,6 @@
     "creator": "שראל מאוזנר"
   },
   {
-    "slug": "gym-together",
-    "name": "יומן אימונים לשניים",
-    "one_liner": "מעקב אחרי אימונים של שני מתאמנים: מה בוצע, באיזה משקל, ומתי.",
-    "category": "בית ומשפחה",
-    "models": [
-      "לא תועד"
-    ],
-    "tools": [
-      "אפליקציית ווב"
-    ],
-    "difficulty": "בינוני",
-    "build_time": "כמה שעות",
-    "verification_status": "לא נבדק",
-    "credit_mode": "pending",
-    "draft": true,
-    "path": "/projects/gym-together/"
-  },
-  {
-    "slug": "recipe-interview",
-    "name": "מתכונים מתוך שיחה",
-    "one_liner": "אתר מתכונים קריא, שבו כל מנה נאספת משיחה עם מי שבשל אותה.",
-    "category": "בית ומשפחה",
-    "models": [
-      "לא תועד"
-    ],
-    "tools": [
-      "אתר"
-    ],
-    "difficulty": "בינוני",
-    "build_time": "כמה שעות",
-    "verification_status": "לא נבדק",
-    "credit_mode": "pending",
-    "draft": true,
-    "path": "/projects/recipe-interview/"
-  },
-  {
     "slug": "flour-hour",
     "name": "Flour Hour — מתכנן זמנים לאפיית לחם ומחמצת",
     "one_liner": "בוחרים מתכון ללחם או מחמצת ומקבלים לו״ז מדויק לכל שלב, קדימה משעת התחלה או אחורה משעת האפייה.",
