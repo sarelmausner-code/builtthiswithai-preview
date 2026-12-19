@@ -219,8 +219,7 @@ When they answer, fix what is not right first, then make their changes, and retu
       </li>
       <li>
         <h2>מדביקים, משלימים ומאשרים</h2>
-        <p>הדביקו את הקובץ או העלו אותו. תופיע תצוגה מקדימה עם שדות שאפשר לתקן. אחר כך מוסיפים צילומי מסך, בוחרים קרדיט, ומאשרים. השליחה עצמה עדיין ממתין: נוצר מטען להעתקה, ואפשר לפתוח את טופס Google או מייל.</p>
-        <p class="callout warn"><strong>הטופס עדיין לא נוצר.</strong> הקישור שמור מראש ומסומן כממתין: <span dir="ltr">https://docs.google.com/forms/d/e/PLACEHOLDER_GOOGLE_FORM_ID/viewform</span></p>
+        <p>הדביקו את הקובץ או העלו אותו. תופיע תצוגה מקדימה עם שדות שאפשר לתקן. אחר כך מוסיפים צילומי מסך, בוחרים קרדיט, ושולחים את הפרויקט לבדיקה של הצוות.</p>
         <div class="paste-box">
           <label for="source">הקובץ שהתקבל</label>
           <textarea id="source" dir="auto" placeholder="הדביקו כאן את הקובץ, כולל שורות ---"></textarea>
@@ -249,8 +248,8 @@ When they answer, fix what is not right first, then make their changes, and retu
               <label>קובץ פרומפט, בלי החלק העליון<textarea id="f-body" rows="10" dir="ltr" lang="en"></textarea></label>
               <fieldset>
                 <legend>צילומי מסך</legend>
-                <p class="fine">עד 4 תמונות. הן נשארות במכשיר ולא נשלחות לשרת.</p>
-                <label class="btn secondary btn-small file-btn">בחירת תמונות<input id="shot-input" type="file" accept="image/*" multiple></label>
+                <p class="fine">עד 4 תמונות (PNG/JPG/WebP/GIF, עד 5MB לתמונה). התמונות נשמרות בצורה מאובטחת לבדיקת הצוות לפני פרסום.</p>
+                <label class="btn secondary btn-small file-btn">בחירת תמונות<input id="shot-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple></label>
                 <div id="shot-list" class="shot-list"></div>
               </fieldset>
               <fieldset>
@@ -291,7 +290,9 @@ When they answer, fix what is not right first, then make their changes, and retu
                 <label class="check"><input id="c-clean" type="checkbox"><span>הקובץ נקי ממפתחות, מסיסמאות ומפרטים אישיים שלא ביקשתי להציג.</span></label>
               </fieldset>
               <ul id="missing" class="warnings"></ul>
-              <button type="button" class="btn" id="approve" disabled>אישור ויצירת המטען</button>
+              <div class="hp-field" aria-hidden="true"><label>אתר החברה<input id="hp-company" name="company_website" type="text" tabindex="-1" autocomplete="off"></label></div>
+              <button type="button" class="btn" id="approve" disabled>שליחת הפרויקט לבדיקה</button>
+              <p id="submit-status" class="submit-status" role="status" aria-live="polite" hidden></p>
             </form>
             <aside class="preview-col">
               <h2>תצוגה מקדימה</h2>
@@ -301,22 +302,32 @@ When they answer, fix what is not right first, then make their changes, and retu
           </div>
         </div>
         <section id="result" class="result" hidden>
-          <h2>המטען מוכן</h2>
-          <p>העתיקו אותו או הורידו את הקובץ. צילומי המסך לא כלולים בתוכו. אחר כך אפשר לפתוח את טופס Google הממתין, או מייל בלי נמען מוגדר, ולצרף את הקובץ ואת התמונות ידנית.</p>
-          <div class="result-actions">
-            <button type="button" class="btn btn-small" id="copy-payload">העתקת המטען</button>
-            <button type="button" class="btn secondary btn-small" id="download-json">הורדת JSON</button>
-            <button type="button" class="btn secondary btn-small" id="download-md">הורדת קובץ פרומפט</button>
-            <a class="btn secondary btn-small" id="open-form" href="https://docs.google.com/forms/d/e/PLACEHOLDER_GOOGLE_FORM_ID/viewform" rel="noopener noreferrer" target="_blank">פתיחת הטופס (ממתין)</a>
-            <a class="btn secondary btn-small" id="open-mail" href="#">פתיחת מייל עם תקציר</a>
+          <div id="submit-success" class="submit-success" role="status" hidden>
+            <h2>הפרויקט נשלח בהצלחה!</h2>
+            <p>הוא ממתין עכשיו לבדיקה של הצוות לפני פרסום באתר. תודה ששיתפתם.</p>
           </div>
-          <pre id="payload" dir="ltr" lang="en"></pre>
+          <div id="submit-failed" class="submit-failed" role="alert" hidden>
+            <h2>השליחה לא הצליחה</h2>
+            <p id="submit-failed-text"></p>
+            <p>מה שכתבתם נשאר כאן בדף. אפשר לנסות שוב, או לשמור עותק מקומי של ההגשה.</p>
+            <button type="button" class="btn btn-small" id="retry-submit">ניסיון שליחה נוסף</button>
+          </div>
+          <details class="backup" id="backup">
+            <summary>שמירת עותק מקומי של ההגשה</summary>
+            <p class="fine">אפשר להוריד או להעתיק את פרטי ההגשה. צילומי המסך לא כלולים בקובץ.</p>
+            <div class="result-actions">
+              <button type="button" class="btn secondary btn-small" id="download-json">הורדת JSON</button>
+              <button type="button" class="btn secondary btn-small" id="download-md">הורדת REPLICATION.md</button>
+              <button type="button" class="btn secondary btn-small" id="copy-payload">העתקת JSON</button>
+            </div>
+            <pre id="payload" dir="ltr" lang="en"></pre>
+          </details>
         </section>
       </li>
     </ol>
   </section>
   <script type="application/json" id="sharing-prompt">"You are documenting a project that was built with AI, so someone else can rebuild a functionally equivalent project from your output alone.\n\nThe public site is called Built This With AI. Keep that name in English and do not translate it.\n\nProduce ONE Markdown file and nothing else inside the code block. The file is the whole delivery. It has YAML front matter (the public card) and a body (the replication guide).\n\nMINIMUM EFFORT FOR THE PERSON\nThe person running this prompt does only the minimum necessary actions. Everything you can do yourself, you do yourself, to make it easy for them.\n- They only need to paste this prompt inside the project. Read the project files, code, configs, prompts, and chat history yourself, and write the whole file.\n- Do not ask them for details you can find or infer: the project name, what it does, the problem, models, tools, steps, prompts, costs, category, difficulty, or build time.\n- Do not ask them to confirm before you produce the file, and do not ask them to fill a form or use a special format.\n- Do not ask anything in the chat before writing the file. If something truly cannot be known from what you can access, still write the file, and list at most 5 short questions under \"## Open questions\" at the end. Prefer a safe default over a question.\n\nMINIMUM EFFORT IN THE REPLICATION GUIDE\nThe guide you write is run later by someone else, with their own AI assistant. Write it so that person does only the minimum necessary actions, and so their assistant does everything it can by itself.\n- The guide should tell the assistant to infer defaults, write the files, and continue, without asking optional questions.\n- The person rebuilding should only supply what only they can provide, such as their own places, text, or preferences.\n- The guide must tell the assistant that, right after it builds the project, it asks the person exactly two questions, in the person's language, and then improves the project from the answers:\n  1. Does it work? If not, write what is not right.\n  2. What would you like to add or change so it fits you?\n  In Hebrew: \"1. זה עובד? אם לא, כתבו מה לא טוב.\" and \"2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?\"\n  When the person answers, the assistant fixes what is not right first, then makes the changes, and gives the full updated result again.\n\nSIMPLICITY, BREADTH, AND GENERAL COMPATIBILITY\nKeep this prompt and the guide simple. Make both broad: they should fit many kinds of projects, languages, and ways people describe their work. Make both generally compatible: they should work with any capable AI assistant that writes code (Claude, ChatGPT, Gemini, Grok, Cursor, and others), and they should not depend on one vendor, account, or paid service unless the project itself requires that service. Prefer free options and plain files.\nBreadth also covers where the result runs and where it is published:\n- The finished project should work on phones and on computers. Say so in the guide, and do not tie the result to one screen size.\n- The result may be published or shared in more than one way: as a file the person opens or sends, or on any site or host they choose. Do not assume GitHub, or any single hosting site, and do not assume the person has an account there. If publishing is part of the guide, give the simplest option that needs no account first, such as sending the file itself.\n\nLook at everything you can access: project files, code, configs, prompts, and the chat history used to build the project. Never invent a model name, a price, a file path, a command, or a result. If something you need is missing and you cannot infer it, still finish the file, and list at most 5 questions under the heading \"## Open questions\" at the very end of the body. Do not stop to ask the person first.\n\nSAFETY\n1. Replace every secret (API keys, tokens, passwords, webhook URLs, cookies, private URLs, account IDs) with a placeholder such as <YOUR_API_KEY>. Never output a real secret.\n2. Remove personal data: real names of private people, emails, phone numbers, home addresses, ID numbers, photos of people, private file paths, employer names, and any detail about a partner or family member. Use neutral examples such as \"אדם א׳\" or \"example.com\".\n3. Do not paste third-party copyrighted code, images, or prose. Name the work and link to it.\n4. If a step deletes files, sends a message, spends money, or touches an account, start that step with [CAUTION] and say why it is needed.\n5. Write the front-matter text in Hebrew. Product names, model names, and URLs stay as they are. category, difficulty, and build_time must be copied exactly from the lists below.\n6. Write sections 1 through 12 in plain imperative English.\n7. Do not set a creator name, a credit link, or a verification score. The person adds credit in the form. The site sets verification after review.\n8. Do not put a line that contains only --- inside the front matter. Do not use tabs, anchors, inline comments, or nested YAML objects.\n\nFRONT MATTER\nStart the file with a line that is only --- and end the front matter with a line that is only ---.\nUse double-quoted strings. For a value longer than one line, use a literal block (`key: |`) and indent the following lines by two spaces.\nLists are \"- \" items under the key. Strings inside lists are double-quoted.\none_liner is at most 140 characters.\n\nFields, in this order:\nname: Hebrew project name\none_liner: Hebrew hook, one sentence, at most 140 characters\nwhat_it_does: Hebrew. What the finished thing does.\nproblem: Hebrew. The problem it solves, from the builder's point of view, without private names.\nmodels: list of model names actually used. If you do not know, use a single Hebrew item \"לא תועד\" and explain the gap in section 2. Do not guess a vendor.\ntools: list of tools, apps, and services actually used.\ncategory: exactly one of: פרודוקטיביות | בית ומשפחה | כסף | יצירה ומדיה | לימודים | עבודה ועסק | כיף ומשחקים | אוטומציה | אחר\ndifficulty: exactly one of: קל | בינוני | מתקדם\nbuild_time: exactly one of: עד שעה | כמה שעות | יום ויותר\nneeds_paid_services: Hebrew. \"לא\" or \"כן\" plus which service.\nscreenshot_captions: 1 to 4 short Hebrew captions for screenshots the human will attach. Do not generate images. Do not describe a real person's photo. If the only visuals contain personal data, describe a safe illustration instead.\n\nBODY\nUse these headings exactly. If a section does not apply, write: N/A - reason.\n\n## 1. Goal and expected result\nWhat the finished project does, who uses it, and what success looks like.\n\n## 2. Models and tools\nEach model and tool, version if known, what it was used for, cost, and a free alternative if one exists.\n\n## 3. Prerequisites and accounts\nWhat the builder needs before starting. Secrets only as placeholders.\n\n## 4. Architecture\nComponents, data flow, and the final file tree.\n\n## 5. Build steps\nEvery step has three parts: the goal, the exact prompt or command to run, and the expected result.\n\n## 6. Key prompts and instruction files\nSystem prompts, skill files, and templates, verbatim, after secrets and personal data are removed.\n\n## 7. Configuration and placeholders\nA table with three columns: placeholder, what to put there, where to get it.\n\n## 8. Acceptance tests\n3 to 7 checks a stranger can run. Each check is Given / When / Then.\n\n## 9. Known pitfalls and fixes\nWhat actually went wrong while building, and the fix. If you know of none, write: unknown.\n\n## 10. Cost and time\nReal figures, or unknown. Do not invent a price.\n\n## 11. Variations and next ideas\n\n## 12. Safety checklist\n[ ] secrets removed\n[ ] personal data removed\n[ ] third-party material linked, not pasted\n\nQUALITY\n- The file must be enough for another AI assistant to rebuild a functionally equivalent project.\n- Prefer a smaller honest file over a fluent invented one.\n\nOUTPUT\nReturn the file in one fenced markdown code block.\nAfter the block, this one line:\nsecrets removed (yes/no), personal data removed (yes/no), card in Hebrew (yes/no), acceptance tests included (yes/no).\nThen ask the person exactly these two questions, in their language, and nothing else:\n1. Does it work? If not, write what is not right.\n2. What would you like to add or change so it fits you?\nIn Hebrew: \"1. זה עובד? אם לא, כתבו מה לא טוב.\" and \"2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?\"\nWhen they answer, fix what is not right first, then make their changes, and return the full updated file again."</script>
-  <script type="application/json" id="site-client">{"brandName":"Built This With AI","googleFormUrl":"https://docs.google.com/forms/d/e/PLACEHOLDER_GOOGLE_FORM_ID/viewform","formIsPlaceholder":true}</script></main>
+  <script type="application/json" id="site-client">{"brandName":"Built This With AI"}</script></main>
   <footer class="site-footer">
     <div class="wrap footer-bar">
       <p><bdi class="brand-name" dir="ltr" lang="en">Built This With AI</bdi></p>

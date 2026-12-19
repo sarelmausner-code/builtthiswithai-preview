@@ -499,3 +499,19 @@ legend { font-weight: 700; padding: 0 0.3rem; }
   .comments { padding: 1.15rem 1rem; }
   .card-body > p.card-stats { font-size: 0.86rem; margin-top: 0.3rem; }
 }
+
+/* Submission form status */
+.submit-status { margin: 0.6rem 0 0; color: var(--muted); }
+.submit-status.is-error { color: #b3261e; font-weight: 700; }
+.submit-success, .submit-failed { border-radius: 14px; padding: 1.1rem 1.2rem; margin: 0 0 1rem; }
+.submit-success { background: #eaf6ee; border: 1px solid #b7dfc4; }
+.submit-success h2 { color: #1b6b3a; }
+.submit-success p, .submit-failed p { margin: 0 0 0.5rem; }
+.submit-failed { background: #fdf0ef; border: 1px solid #f0c2be; }
+.submit-failed h2 { color: #b3261e; }
+.submit-failed .btn { margin-top: 0.4rem; }
+.backup { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; }
+.backup summary { cursor: pointer; font-weight: 700; }
+.backup .result-actions { margin-top: 0.7rem; }
+.backup pre { margin-top: 0.8rem; }
+.result h2::before { content: none; }

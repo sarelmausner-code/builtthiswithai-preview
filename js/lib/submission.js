@@ -234,7 +234,7 @@ export function buildPayload({ brand, card, body, screenshots, consent }) {
       no_secrets: Boolean(consent.noSecrets),
     },
     replication_markdown: serializeProject(clean, body),
-    delivery_note: "צילומי המסך נשארים במכשיר. כשהטופס יחובר, מצרפים אותם יחד עם הקובץ.",
+    delivery_note: "צילומי המסך נשמרים באחסון הפרטי של הצוות ונבדקים לפני פרסום.",
   };
 }
 

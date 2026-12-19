@@ -264,11 +264,15 @@ sourceFile.addEventListener("change", async () => {
 });
 
 shotInput.addEventListener("change", () => {
-  const files = [...shotInput.files].filter((file) => file.type.startsWith("image/"));
+  const all = [...shotInput.files];
+  const files = all.filter((file) => ALLOWED_TYPES[file.type]);
   const room = 4 - state.shots.length;
   const accepted = files.slice(0, Math.max(room, 0));
   const warnings = [];
   if (files.length > accepted.length) warnings.push("אפשר לצרף עד 4 תמונות. השאר לא נוסף.");
+  if (all.length > files.length) warnings.push("אפשר לצרף רק תמונות PNG, JPG, WebP או GIF.");
+  const big = accepted.filter((file) => file.size > MAX_SHOT_BYTES);
+  if (big.length) warnings.push("יש תמונה גדולה מ-5MB. הסירו אותה או בחרו תמונה קטנה יותר.");
   accepted.forEach((file, offset) => {
     const index = state.shots.length;
     state.shots.push({
@@ -294,38 +298,220 @@ document.getElementById("card-form").addEventListener("change", () => {
   refreshValidity();
 });
 
-approve.addEventListener("click", async () => {
-  const card = readCard();
-  const errors = validateSubmission({
-    card,
-    body: state.body,
-    screenshots: shotPayload(),
-    consent: consent(),
-  });
-  if (errors.length) {
-    refreshValidity();
-    return;
+const SUPABASE_URL = "https://todsdhnodpjtldtkwztj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_atgP-Sumiq0lXdBum0ji0w_oxAb5SPI";
+const BUCKET = "submission-screenshots";
+const MAX_SHOT_BYTES = 5 * 1024 * 1024;
+const ALLOWED_TYPES = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
+const COOLDOWN_MS = 30000;
+const LAST_SUBMIT_KEY = "btwai_last_submission_at";
+const submitStatus = document.getElementById("submit-status");
+const successBox = document.getElementById("submit-success");
+const failedBox = document.getElementById("submit-failed");
+const failedText = document.getElementById("submit-failed-text");
+const backup = document.getElementById("backup");
+const approveLabel = "שליחת הפרויקט לבדיקה";
+
+const send = {
+  busy: false,
+  sent: false,
+  uuid: null,
+  uploaded: new Map(),
+};
+
+function setStatus(text, kind) {
+  submitStatus.hidden = !text;
+  submitStatus.textContent = text || "";
+  submitStatus.className = `submit-status${kind ? ` is-${kind}` : ""}`;
+}
+
+function lastSubmitAt() {
+  try {
+    return Number(localStorage.getItem(LAST_SUBMIT_KEY) || 0);
+  } catch {
+    return 0;
   }
+}
+
+function markSubmitted() {
+  try {
+    localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+  } catch {
+    /* ignore */
+  }
+}
+
+function shotProblems() {
+  const problems = [];
+  state.shots.forEach((shot, index) => {
+    if (!ALLOWED_TYPES[shot.file.type]) problems.push(`תמונה ${index + 1} אינה מסוג נתמך. אפשר PNG, JPG, WebP או GIF.`);
+    else if (shot.file.size > MAX_SHOT_BYTES) problems.push(`תמונה ${index + 1} גדולה מ-5MB.`);
+  });
+  return problems;
+}
+
+function buildCurrentPayload() {
   state.payload = buildPayload({
     brand: config.brandName,
-    card,
+    card: readCard(),
     body: state.body,
     screenshots: shotPayload(),
     consent: consent(),
   });
   payloadView.textContent = JSON.stringify(state.payload, null, 2);
-  const mail = document.getElementById("open-mail");
-  const subject = `הגשת פרויקט: ${state.payload.card.name}`;
-  const mailBody = [
-    state.payload.card.name,
-    state.payload.card.one_liner,
-    `קרדיט: ${state.payload.card.creator_label}`,
-    "הקובץ המלא והתמונות מצורפים ידנית. המטען ירד מהדף.",
-    config.googleFormUrl,
-  ].join("\n");
-  mail.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+  return state.payload;
+}
+
+function authHeaders(extra = {}) {
+  return { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, ...extra };
+}
+
+async function uploadShots(uuid) {
+  const paths = [];
+  for (let index = 0; index < state.shots.length; index += 1) {
+    const shot = state.shots[index];
+    if (send.uploaded.has(shot.file)) {
+      paths.push(send.uploaded.get(shot.file));
+      continue;
+    }
+    setStatus(`מעלים תמונה ${index + 1} מתוך ${state.shots.length}...`);
+    const ext = ALLOWED_TYPES[shot.file.type];
+    const path = `${uuid}/${String(index + 1).padStart(2, "0")}-shot.${ext}`;
+    let response;
+    try {
+      response = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
+        method: "POST",
+        headers: authHeaders({ "Content-Type": shot.file.type, "x-upsert": "false" }),
+        body: shot.file,
+      });
+    } catch {
+      throw new Error("אין חיבור לשרת. בדקו את החיבור לאינטרנט ונסו שוב.");
+    }
+    if (!response.ok && response.status !== 409) {
+      if (response.status === 413) throw new Error(`תמונה ${index + 1} גדולה מדי לשרת (עד 5MB).`);
+      throw new Error(`העלאת תמונה ${index + 1} נכשלה (קוד ${response.status}).`);
+    }
+    send.uploaded.set(shot.file, path);
+    paths.push(path);
+  }
+  return paths;
+}
+
+async function sendSubmission() {
+  if (send.busy) return;
+  state.body = value("f-body").trim();
+  const errors = validateSubmission({
+    card: readCard(),
+    body: state.body,
+    screenshots: shotPayload(),
+    consent: consent(),
+  }).concat(shotProblems());
+  if (errors.length) {
+    refreshValidity();
+    missing.replaceChildren();
+    for (const error of errors) missing.append(el("li", "", error));
+    missing.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if (send.sent) return;
+
+  const payload = buildCurrentPayload();
+  result.hidden = false;
+  backup.open = false;
+
+  // Honeypot: bots that fill the hidden field get a quiet fake success, nothing is sent.
+  const honeypot = document.getElementById("hp-company");
+  if (honeypot && honeypot.value.trim()) {
+    showSuccess();
+    return;
+  }
+
+  const wait = COOLDOWN_MS - (Date.now() - lastSubmitAt());
+  if (wait > 0) {
+    showFailure(`נשלחה הגשה ממש עכשיו. אפשר לשלוח שוב בעוד ${Math.ceil(wait / 1000)} שניות.`);
+    return;
+  }
+
+  send.busy = true;
+  approve.disabled = true;
+  approve.textContent = "שולחים...";
+  failedBox.hidden = true;
+  successBox.hidden = true;
+  setStatus(state.shots.length ? "מעלים את התמונות..." : "שולחים את הפרויקט...");
+
+  try {
+    if (!send.uuid) send.uuid = crypto.randomUUID();
+    const screenshotPaths = await uploadShots(send.uuid);
+    setStatus("שולחים את הפרויקט...");
+    const card = payload.card;
+    const row = {
+      status: "pending",
+      project_name: card.name,
+      one_liner: card.one_liner,
+      creator_label: card.creator_label,
+      credit_mode: card.credit_mode,
+      category: card.category,
+      payload: { ...payload, submission_id: send.uuid, screenshot_paths: screenshotPaths },
+      replication_markdown: payload.replication_markdown,
+      screenshot_urls: screenshotPaths,
+    };
+    let response;
+    try {
+      response = await fetch(`${SUPABASE_URL}/rest/v1/project_submissions`, {
+        method: "POST",
+        headers: authHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
+        body: JSON.stringify(row),
+      });
+    } catch {
+      throw new Error("אין חיבור לשרת. בדקו את החיבור לאינטרנט ונסו שוב.");
+    }
+    if (response.status !== 201) {
+      throw new Error(`השרת לא קיבל את ההגשה (קוד ${response.status}).`);
+    }
+    markSubmitted();
+    showSuccess();
+  } catch (error) {
+    showFailure(error && error.message ? error.message : "אירעה שגיאה בשליחה.");
+  } finally {
+    send.busy = false;
+    if (!send.sent) {
+      approve.textContent = approveLabel;
+      refreshValidity();
+    }
+  }
+}
+
+function showSuccess() {
+  send.sent = true;
+  setStatus("");
+  failedBox.hidden = true;
+  successBox.hidden = false;
+  backup.open = false;
+  result.hidden = false;
+  approve.disabled = true;
+  approve.textContent = "הפרויקט נשלח";
+  for (const field of document.querySelectorAll("#card-form input, #card-form textarea, #card-form select, #shot-input")) {
+    field.disabled = true;
+  }
+  result.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showFailure(message) {
+  setStatus("");
+  successBox.hidden = true;
+  failedText.textContent = message;
+  failedBox.hidden = false;
+  backup.open = true;
   result.hidden = false;
   result.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+approve.addEventListener("click", () => {
+  sendSubmission();
+});
+
+document.getElementById("retry-submit").addEventListener("click", () => {
+  sendSubmission();
 });
 
 document.getElementById("copy-payload").addEventListener("click", async () => {
