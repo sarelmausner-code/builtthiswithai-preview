@@ -1,8 +1,9 @@
-// Likes and comments backed by Supabase (PostgREST). No dependencies.
+// Likes, 1-5 star ratings, and comments backed by Supabase (PostgREST). No dependencies.
 const SUPABASE_URL = "https://todsdhnodpjtldtkwztj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_atgP-Sumiq0lXdBum0ji0w_oxAb5SPI";
 const VISITOR_KEY = "btwai_visitor_id";
 const LIKED_KEY = "btwai_liked_slugs";
+const RATINGS_KEY = "btwai_user_ratings";
 const LAST_POST_KEY = "btwai_last_comment_at";
 const COOLDOWN_MS = 15000;
 
@@ -48,6 +49,11 @@ function likedSlugs() {
   return Array.isArray(v) ? v : [];
 }
 
+function userRatings() {
+  const v = readJson(RATINGS_KEY, {});
+  return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+}
+
 async function api(path, options = {}) {
   const res = await fetch(SUPABASE_URL + path, {
     ...options,
@@ -66,6 +72,22 @@ function countsMap(rows, key) {
   return map;
 }
 
+function ratingsMap(rows) {
+  const map = new Map();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const count = Number(row.ratings_count) || 0;
+    const avg = count > 0 ? Number(row.avg_rating) : 0;
+    map.set(row.project_slug, { avg, count });
+  }
+  return map;
+}
+
+function formatAvg(avg) {
+  const n = Number(avg);
+  if (!Number.isFinite(n) || n <= 0) return "";
+  return n.toFixed(1);
+}
+
 const dateFmt = new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
 function formatDate(value) {
@@ -77,20 +99,23 @@ function formatDate(value) {
 async function initHome() {
   const cards = [...document.querySelectorAll("[data-card-slug]")];
   if (!cards.length) return;
-  let likes = new Map(), comments = new Map();
-  try {
-    const [l, c] = await Promise.all([rpc("get_like_counts"), rpc("get_comment_counts")]);
-    likes = countsMap(l, "likes_count");
-    comments = countsMap(c, "comments_count");
-  } catch {
-    return; // keep cards clean if counts are unavailable
-  }
+  const [lRes, cRes, rRes] = await Promise.allSettled([
+    rpc("get_like_counts"),
+    rpc("get_comment_counts"),
+    rpc("get_rating_stats"),
+  ]);
+  if (lRes.status !== "fulfilled" && cRes.status !== "fulfilled" && rRes.status !== "fulfilled") return;
+  const likes = lRes.status === "fulfilled" ? countsMap(lRes.value, "likes_count") : new Map();
+  const comments = cRes.status === "fulfilled" ? countsMap(cRes.value, "comments_count") : new Map();
+  const ratings = rRes.status === "fulfilled" ? ratingsMap(rRes.value) : new Map();
+
   for (const card of cards) {
     const slug = card.dataset.cardSlug;
     const body = card.querySelector(".card-body");
     if (!body) continue;
     const row = document.createElement("p");
     row.className = "card-stats";
+
     const like = document.createElement("span");
     like.className = "card-stat";
     const lh = document.createElement("span");
@@ -102,6 +127,21 @@ async function initHome() {
     ll.className = "sr-only";
     ll.textContent = " לייקים";
     like.append(lh, ln, ll);
+
+    const r = ratings.get(slug) || { avg: 0, count: 0 };
+    const rate = document.createElement("span");
+    rate.className = "card-stat card-stat-rating";
+    const rs = document.createElement("span");
+    rs.className = "card-stat-star";
+    rs.setAttribute("aria-hidden", "true");
+    rs.textContent = "★";
+    const rn = document.createElement("span");
+    rn.textContent = r.count > 0 ? `${formatAvg(r.avg)} (${r.count})` : "—";
+    const rl = document.createElement("span");
+    rl.className = "sr-only";
+    rl.textContent = r.count > 0 ? ` דירוג ממוצע ${formatAvg(r.avg)} מתוך 5 מ-${r.count} מדרגים` : " עדיין ללא דירוגים";
+    rate.append(rs, rn, rl);
+
     const com = document.createElement("span");
     com.className = "card-stat";
     const ch = document.createElement("span");
@@ -113,12 +153,13 @@ async function initHome() {
     cl.className = "sr-only";
     cl.textContent = " תגובות";
     com.append(ch, cn, cl);
-    row.append(like, com);
+
+    row.append(like, rate, com);
     body.append(row);
   }
 }
 
-/* ---------- Project page ---------- */
+/* ---------- Project page: Likes ---------- */
 function renderLike(btn, liked, count) {
   btn.setAttribute("aria-pressed", liked ? "true" : "false");
   btn.classList.toggle("is-liked", liked);
@@ -162,6 +203,135 @@ async function initLike(slug) {
   });
 }
 
+/* ---------- Project page: 1-5 Star Ratings ---------- */
+async function initRating(holder, slug) {
+  const box = document.createElement("div");
+  box.className = "rating-box";
+  box.dataset.ratingBox = "";
+
+  const label = document.createElement("span");
+  label.className = "rating-label";
+  label.textContent = "דירוג:";
+
+  const group = document.createElement("div");
+  group.className = "rating-stars";
+  group.setAttribute("role", "radiogroup");
+  group.setAttribute("aria-label", "דירוג הפרויקט מ-1 עד 5 כוכבים");
+
+  const buttons = [];
+  for (let star = 1; star <= 5; star += 1) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "star-btn";
+    btn.dataset.star = String(star);
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", "false");
+    btn.setAttribute("aria-label", `דירוג ${star} מתוך 5 כוכבים`);
+    btn.textContent = "★";
+    btn.disabled = true;
+    buttons.push(btn);
+    group.append(btn);
+  }
+
+  const summary = document.createElement("span");
+  summary.className = "rating-summary";
+  summary.setAttribute("aria-live", "polite");
+  summary.textContent = "טוען…";
+
+  box.append(label, group, summary);
+  holder.append(box);
+
+  let myRating = Number(userRatings()[slug]) || 0;
+  let avg = 0;
+  let count = 0;
+  let hoverStar = 0;
+  let busy = false;
+
+  const paintStars = () => {
+    const active = hoverStar || myRating || Math.round(avg);
+    const isUserPreview = hoverStar > 0 || myRating > 0;
+    buttons.forEach((btn, idx) => {
+      const value = idx + 1;
+      btn.classList.toggle("is-filled", value <= active);
+      btn.classList.toggle("is-mine", isUserPreview && value <= active);
+      btn.setAttribute("aria-checked", value === myRating ? "true" : "false");
+    });
+  };
+
+  const paintSummary = () => {
+    if (count > 0) {
+      const base = `${formatAvg(avg)} (${count === 1 ? "דירוג אחד" : `${count} דירוגים`})`;
+      summary.textContent = myRating ? `${base} · דירגת ${myRating}★` : base;
+    } else {
+      summary.textContent = "עדיין ללא דירוגים";
+    }
+    paintStars();
+  };
+
+  try {
+    const stats = ratingsMap(await rpc("get_rating_stats"));
+    const cur = stats.get(slug);
+    if (cur) {
+      avg = cur.avg;
+      count = cur.count;
+    }
+  } catch {
+    // keep defaults if unavailable
+  }
+
+  paintSummary();
+  buttons.forEach((btn) => { btn.disabled = false; });
+
+  group.addEventListener("mouseleave", () => {
+    hoverStar = 0;
+    paintStars();
+  });
+
+  buttons.forEach((btn) => {
+    const star = Number(btn.dataset.star);
+    btn.addEventListener("mouseenter", () => {
+      hoverStar = star;
+      paintStars();
+    });
+    btn.addEventListener("focus", () => {
+      hoverStar = star;
+      paintStars();
+    });
+    btn.addEventListener("blur", () => {
+      hoverStar = 0;
+      paintStars();
+    });
+    btn.addEventListener("click", async () => {
+      if (busy) return;
+      busy = true;
+      box.classList.add("is-busy");
+      try {
+        const result = await rpc("set_project_rating", {
+          p_slug: slug,
+          p_visitor_id: visitorId(),
+          p_rating: star,
+        });
+        const r = Array.isArray(result) ? result[0] : result;
+        myRating = r && r.rating != null ? Number(r.rating) : star;
+        if (r && r.avg_rating != null) avg = Number(r.avg_rating);
+        if (r && r.count != null) count = Number(r.count);
+        const saved = userRatings();
+        saved[slug] = myRating;
+        writeJson(RATINGS_KEY, saved);
+        hoverStar = 0;
+        paintSummary();
+      } catch {
+        box.classList.add("has-error");
+        setTimeout(() => box.classList.remove("has-error"), 1500);
+      } finally {
+        busy = false;
+        box.classList.remove("is-busy");
+      }
+    });
+  });
+}
+
+/* ---------- Project page: Comments ---------- */
 function commentNode(c) {
   const li = document.createElement("li");
   li.className = "comment";
@@ -263,6 +433,7 @@ function initProject() {
   const slug = holder.dataset.projectSlug;
   if (!slug) return;
   initLike(slug);
+  initRating(holder, slug);
   initComments(slug);
 }
 
