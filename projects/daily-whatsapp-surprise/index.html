@@ -89,43 +89,56 @@
       <a class="btn btn-small" href="/submit/">הוספת פרוייקט</a>
     </div>
   </header>
-  <main id="main"><article class="wrap project" data-project-slug="daily-whatsapp-surprise">
-    <nav class="crumb" aria-label="מיקום"><a href="/">פרויקטים</a><span aria-hidden="true">/</span><span>הפתעה יומית מתוזמנת בוואטסאפ עם תמונות מותאמות אישית</span></nav>
+  <main id="main"><article class="wrap project">
+    <p class="crumb"><a href="/">דף הבית</a> / <span>הפתעה יומית מתוזמנת בוואטסאפ עם תמונות מותאמות אישית</span></p>
+
     <header class="project-head">
-      <div class="card-badges"><span class="badge">אוטומציה</span><span class="badge badge-unverified">לא נבדק</span></div>
+      <div class="pill-row"><span class="pill">אוטומציה</span><span class="pill status">לא נבדק</span></div>
       <h1>הפתעה יומית מתוזמנת בוואטסאפ עם תמונות מותאמות אישית</h1>
       <p class="lede">מערכת שמייצרת מראש סדרת תמונות מותאמות אישית, מעבירה בקרת איכות, ושולחת הפתעה יומית מתוזמנת בוואטסאפ בשעה קבועה.</p>
-      <dl class="facts">
-        <div><dt>קושי</dt><dd>מתקדם</dd></div>
-        <div><dt>זמן בנייה</dt><dd>כמה שעות</dd></div>
-        <div><dt>מודלים</dt><dd><bdi dir="ltr" lang="en">bytedance/seedream/v5/pro/edit (via fal.ai)</bdi>, <bdi dir="ltr" lang="en">Grok Bot</bdi></dd></div>
-        <div><dt>כלים</dt><dd><bdi dir="ltr" lang="en">fal.ai (fal_client)</bdi>, <bdi dir="ltr" lang="en">Python 3</bdi>, <bdi dir="ltr" lang="en">WhatsApp Web</bdi>, <bdi dir="ltr" lang="en">Grok Bot (Routines)</bdi></dd></div>
-        <div><dt>שירות בתשלום</dt><dd>כן — fal.ai ליצירת ועריכת תמונות בתשלום לפי שימוש (אפשר להחליף ביצירה ידנית בכל מחולל תמונות חינמי ולהשתמש רק בחלק התזמון והשליחה)</dd></div>
-        <div><dt>קרדיט</dt><dd><span>שראל מאוזנר</span> · <a href="https://builtthiswithai.com" rel="noopener noreferrer">אתר</a></dd></div>
-      </dl>
     </header>
-    <section class="shots" aria-label="דוגמאות ותמונות">
-      <figure><img src="/images/daily-whatsapp-surprise-result.jpg" alt="התוצאה המותאמת אישית: הדמויות משולבות בסצנת הרפרנס בשחור-לבן." width="1125" height="1356" fetchpriority="high" decoding="async"><figcaption>התוצאה המותאמת אישית: הדמויות משולבות בסצנת הרפרנס בשחור-לבן.</figcaption></figure>
-      <figure><img src="/images/daily-whatsapp-surprise-reference.jpg" alt="תמונת הרפרנס המקורית שעל בסיסה נוצרה ההתאמה." width="1120" height="1396" loading="lazy" decoding="async"><figcaption>תמונת הרפרנס המקורית שעל בסיסה נוצרה ההתאמה.</figcaption></figure>
-    </section>
-    <section class="prose-grid">
-      <div><h2>מה הפרויקט עושה</h2><p>מערכת אוטומטית שמכינה מראש בנק של תמונות מותאמות אישית (ואופציונלית גם קובצי אודיו/שירים) עם זהות ויזואלית עקבית, מעבירה כל תוצר בדיקת איכות לפני אישור, ושומרת תור שליחה יומי לפי תאריך. בכל בוקר בשעה קבועה, שגרה אוטומטית בודקת שחיבור WhatsApp Web פעיל ושולחת לנמען/ת את התמונה של אותו יום עם כיתוב קבוע, בלי טקסט על גבי התמונה עצמה.</p></div>
-      <div><h2>איזו בעיה הוא פותר</h2><p>לשלוח כל בוקר מחווה יצירתית ומקורית בוואטסאפ דורש זמן, עקביות והשקעה יומיומית, וקל לפספס או להתפשר על איכות התמונות. המערכת מפרידה בין שלב היצירה והאישור מראש לבין השליחה האוטומטית היומית, כך שהתוצאה תמיד איכותית, נבדקת מראש, ונשלחת בזמן.</p></div>
-    </section>
-    <section class="prompt-panel" id="prompt">
-      <div class="panel-head">
-        <div>
-          <h2>קובץ הפרומפט לבנייה מחדש</h2>
-          <p class="hint">מעתיקים או מורידים, מדביקים בכלי ה-AI שאיתו עובדים, והוא בונה את הפרויקט שלב אחרי שלב.</p>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn" data-copy-target="prompt-code" data-copy-label="העתקת הפרומפט">העתקת הפרומפט</button>
-          <a class="btn btn-ghost" href="/projects/daily-whatsapp-surprise/replication.md" download="daily-whatsapp-surprise-prompt.md">הורדת הפרומפט כקובץ</a>
-        </div>
-      </div>
-      <details class="prompt-disclosure">
-        <summary class="prompt-summary">הצגת קובץ הפרומפט המלא</summary>
-        <pre class="code-box" dir="ltr" lang="en"><code id="prompt-code">---
+    <div class="like-row" data-project-slug="daily-whatsapp-surprise">
+      <button type="button" class="like-btn" data-like-button aria-pressed="false" disabled>
+        <span class="like-heart" aria-hidden="true">♡</span><span class="like-label">לייק</span><span class="like-count" aria-live="polite">0</span>
+      </button>
+    </div>
+
+    <div class="gallery" tabindex="0"><figure>
+        <img src="/images/daily-whatsapp-surprise-result.jpg" alt="התוצאה המותאמת אישית: הדמויות משולבות בסצנת הרפרנס בשחור-לבן." width="1125" height="1356" fetchpriority="high" decoding="async">
+        <figcaption>התוצאה המותאמת אישית: הדמויות משולבות בסצנת הרפרנס בשחור-לבן.</figcaption>
+      </figure><figure>
+        <img src="/images/daily-whatsapp-surprise-reference.jpg" alt="תמונת הרפרנס המקורית שעל בסיסה נוצרה ההתאמה." width="1120" height="1396" loading="lazy" decoding="async">
+        <figcaption>תמונת הרפרנס המקורית שעל בסיסה נוצרה ההתאמה.</figcaption>
+      </figure></div>
+    <div class="project-layout">
+      <div class="project-copy">
+        <section><h2>מה זה עושה</h2><p>מערכת אוטומטית שמכינה מראש בנק של תמונות מותאמות אישית (ואופציונלית גם קובצי אודיו/שירים) עם זהות ויזואלית עקבית, מעבירה כל תוצר בדיקת איכות לפני אישור, ושומרת תור שליחה יומי לפי תאריך.</p><p>בכל בוקר בשעה קבועה, שגרה אוטומטית בודקת שחיבור WhatsApp Web פעיל ושולחת לנמען/ת את התמונה של אותו יום עם כיתוב קבוע, בלי טקסט על גבי התמונה עצמה.</p></section>
+        <section><h2>איזו בעיה זה פותר</h2><p>לשלוח כל בוקר מחווה יצירתית ומקורית בוואטסאפ דורש זמן, עקביות והשקעה יומיומית, וקל לפספס או להתפשר על איכות התמונות.</p><p>המערכת מפרידה בין שלב היצירה והאישור מראש לבין השליחה האוטומטית היומית, כך שהתוצאה תמיד איכותית, נבדקת מראש, ונשלחת בזמן.</p></section>
+        <aside class="facts">
+          <h2>בכרטיס</h2>
+          <dl>
+            <div><dt>מודלים</dt><dd>bytedance/seedream/v5/pro/edit (via fal.ai) · Grok Bot</dd></div>
+            <div><dt>כלים</dt><dd>fal.ai (fal_client) · Python 3 · WhatsApp Web · Grok Bot (Routines)</dd></div>
+            <div><dt>קושי</dt><dd>מתקדם</dd></div>
+            <div><dt>זמן בנייה</dt><dd>כמה שעות</dd></div>
+            <div><dt>שירות בתשלום</dt><dd>כן — fal.ai ליצירת ועריכת תמונות בתשלום לפי שימוש (אפשר להחליף ביצירה ידנית בכל מחולל תמונות חינמי ולהשתמש רק בחלק התזמון והשליחה)</dd></div>
+            <div><dt>יוצר</dt><dd><p class="credit">שראל מאוזנר · <a href="https://builtthiswithai.com" rel="noopener noreferrer">אתר</a></p></dd></div>
+          </dl>
+        </aside>
+        <section class="prompt-section">
+          <div class="prompt-head">
+            <div>
+              <h2>קובץ הפרומפט לבנייה</h2>
+              <p class="fine">מעתיקים או מורידים, פותחים בכלי ה-AI ומבקשים לבנות את הפרויקט.</p>
+            </div>
+            <div class="prompt-bar">
+              <button type="button" class="btn btn-small" data-copy-target="replication-raw">העתקת הפרומפט</button>
+              <a class="btn secondary btn-small" href="/projects/daily-whatsapp-surprise/replication.md" download="daily-whatsapp-surprise-replication.md">הורדת הפרומפט כקובץ</a>
+            </div>
+          </div>
+          <details class="prompt-fold">
+            <summary>הצגת הפרומפט המלא</summary>
+            <pre dir="ltr" lang="en">---
 name: &quot;הפתעה יומית מתוזמנת בוואטסאפ עם תמונות מותאמות אישית&quot;
 one_liner: &quot;מערכת שמייצרת מראש סדרת תמונות מותאמות אישית, מעבירה בקרת איכות, ושולחת הפתעה יומית מתוזמנת בוואטסאפ בשעה קבועה.&quot;
 what_it_does: |
@@ -288,18 +301,36 @@ daily-surprise/
 After building the project, ask the user exactly these two questions in Hebrew (or the user&#x27;s language) and improve the project from their answers:
 1. זה עובד? אם לא, כתבו מה לא טוב.
 2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?
-</code></pre>
-      </details>
+</pre>
+          </details>
+        </section>
+      </div>
+    </div>
+    <section class="comments-section" data-comments-section data-project-slug="daily-whatsapp-surprise">
+      <div class="comments-head">
+        <h2>תגובות</h2>
+        <span class="comments-count" data-comments-count>0</span>
+      </div>
+      <form class="comment-form" data-comment-form>
+        <label>שם<input type="text" name="author_name" required maxlength="60" placeholder="השם שלך" autocomplete="name"></label>
+        <label>תגובה<textarea name="body" required maxlength="1200" rows="3" placeholder="ניסיתם לבנות? יש טיפ, שיפור או שאלה?"></textarea></label>
+        <div class="comment-form-actions">
+          <button type="submit" class="btn btn-small">פרסום תגובה</button>
+          <p class="comment-status" data-comment-status role="status" aria-live="polite" hidden></p>
+        </div>
+      </form>
+      <ul class="comment-list" data-comment-list></ul>
+      <p class="comment-empty" data-comment-empty hidden>עדיין אין תגובות. תהיו הראשונים להגיב.</p>
     </section>
-    <section class="project-interactions" data-interactions="daily-whatsapp-surprise" aria-label="לייקים, דירוג ותגובות"></section>
-  </article></main>
+  </article>
+  <script type="application/json" id="replication-raw">"---\nname: \"הפתעה יומית מתוזמנת בוואטסאפ עם תמונות מותאמות אישית\"\none_liner: \"מערכת שמייצרת מראש סדרת תמונות מותאמות אישית, מעבירה בקרת איכות, ושולחת הפתעה יומית מתוזמנת בוואטסאפ בשעה קבועה.\"\nwhat_it_does: |\n  מערכת אוטומטית שמכינה מראש בנק של תמונות מותאמות אישית (ואופציונלית גם קובצי אודיו/שירים) עם זהות ויזואלית עקבית, מעבירה כל תוצר בדיקת איכות לפני אישור, ושומרת תור שליחה יומי לפי תאריך.\n  בכל בוקר בשעה קבועה, שגרה אוטומטית בודקת שחיבור WhatsApp Web פעיל ושולחת לנמען/ת את התמונה של אותו יום עם כיתוב קבוע, בלי טקסט על גבי התמונה עצמה.\nproblem: |\n  לשלוח כל בוקר מחווה יצירתית ומקורית בוואטסאפ דורש זמן, עקביות והשקעה יומיומית, וקל לפספס או להתפשר על איכות התמונות.\n  המערכת מפרידה בין שלב היצירה והאישור מראש לבין השליחה האוטומטית היומית, כך שהתוצאה תמיד איכותית, נבדקת מראש, ונשלחת בזמן.\nmodels:\n  - \"bytedance/seedream/v5/pro/edit (via fal.ai)\"\n  - \"Grok Bot\"\ntools:\n  - \"fal.ai (fal_client)\"\n  - \"Python 3\"\n  - \"WhatsApp Web\"\n  - \"Grok Bot (Routines)\"\ncategory: \"אוטומציה\"\ndifficulty: \"מתקדם\"\nbuild_time: \"כמה שעות\"\nneeds_paid_services: \"כן — fal.ai ליצירת ועריכת תמונות בתשלום לפי שימוש (אפשר להחליף ביצירה ידנית בכל מחולל תמונות חינמי ולהשתמש רק בחלק התזמון והשליחה)\"\nscreenshot_captions:\n  - \"התוצאה המותאמת אישית: הדמויות משולבות בסצנת הרפרנס בשחור-לבן.\"\n  - \"תמונת הרפרנס המקורית שעל בסיסה נוצרה ההתאמה.\"\ncredit_mode: \"full_name\"\ncreator_name: \"Sarel Mausner\"\nlink_website: \"https://builtthiswithai.com\"\nverification_status: \"לא נבדק\"\n---\n\n## 1. Goal and expected result\n\nBuild an end-to-end daily personalized media pipeline that:\n1. Generates a multi-angle studio character reference set from user-supplied source photos so the subject's identity stays consistent across scenes.\n2. Batch-generates a week or month of themed vertical images (suitable for mobile screens and desktop viewing) with zero text or watermarks on the images.\n3. Runs a mandatory quality assurance (QA) pass on every generated image (checking identity consistency, hands/anatomy, and absence of text/artifacts) and waits for explicit user approval before queuing.\n4. Stores approved files in a dated send queue (`schedule.txt` + `send_queue/`).\n5. Runs a scheduled daily routine that verifies the WhatsApp Web session is connected beforehand, sends the day's approved image (or optional audio file) with one fixed caption at the configured local time, logs the send status, and alerts the owner immediately before send time if any technical issue occurs.\n\nSuccess looks like:\n- Consistent visual identity across all queued images.\n- Every queued item approved by the user before any send occurs.\n- Reliable daily delivery on time, with zero duplicate sends and proactive failure alerts.\n- Full compatibility across phones (iPhone/Android WhatsApp mobile) and desktop browsers.\n\n## 2. Models and tools\n\n- **bytedance/seedream/v5/pro/edit** (via `fal.ai` API / `fal_client` Python SDK): Used for multi-reference studio turnaround generation and themed scene image editing. Paid pay-per-use service. Free alternative: generate images manually with any free image-to-image tool and drop the approved files directly into `send_queue/`.\n- **Python 3** (`fal_client`, standard library `urllib.request`, `concurrent.futures`): Runs batch reference-sheet and scene-generation scripts. Free.\n- **WhatsApp Web** (persistent signed-in browser session): Delivers the daily image or audio message to the chosen recipient. Free.\n- **AI Assistant with Scheduled Routines** (e.g., Grok Bot, or any AI assistant + local `cron` / GitHub Actions / Zapier / Make): Coordinates scripts, runs QA checks, manages the approval queue, and triggers the daily send routine. Free alternatives for scheduling: OS `cron` / LaunchAgent / Task Scheduler.\n\n## 3. Prerequisites and accounts\n\n- A `fal.ai` account with an API key (`<YOUR_FAL_KEY>`) and pre-approved budget balance (only required for automated paid image generation).\n- Python 3.10+ with `fal-client` installed (`pip install fal-client`).\n- 2 to 4 clear, consenting source photos of the subject (saved locally in `project/source_photos/`, never uploaded to public repos).\n- A WhatsApp account signed into WhatsApp Web in a persistent browser session.\n- Recipient contact name or chat identifier (`<RECIPIENT_CONTACT>`), desired daily send time (`<SEND_TIME_LOCAL>`), timezone (`<USER_TIMEZONE>`), and fixed daily caption (`<DAILY_CAPTION>`).\n\n## 4. Architecture\n\nData flow:\n`source_photos/` -> `build_ref_sheet.py` (multi-angle studio refs) -> User approval -> `generate_batch.py` (themed daily scenes) -> QA inspection + User approval -> `send_queue/` + `schedule.txt` -> Daily scheduled routine (pre-send health check -> WhatsApp Web send -> mark `SENT` in `schedule.txt`).\n\nFinal file tree:\n```text\ndaily-surprise/\n├── source_photos/\n│   ├── ref_1.jpg\n│   └── ref_2.jpg\n├── refs/\n│   ├── face_front.png\n│   ├── face_34.png\n│   ├── face_profile.png\n│   ├── face_back.png\n│   ├── body_front.png\n│   ├── body_34.png\n│   ├── body_side.png\n│   └── body_back.png\n├── scripts/\n│   ├── build_ref_sheet.py\n│   └── generate_batch.py\n├── drafts/\n│   └── (unapproved generated scenes for QA review)\n├── send_queue/\n│   ├── 2026-01-01_scene1.png\n│   ├── 2026-01-02_scene2.png\n│   └── (optional) 2026-01-07_song.mp3\n├── schedule.txt\n└── README.md\n```\n\n## 5. Build steps\n\n### Step 1: Create project folders and reference photos\n- **Goal:** Prepare the local directory structure and place 2 to 4 clear, consenting source photos of the subject in `source_photos/`.\n- **Command:**\n  `mkdir -p daily-surprise/{source_photos,refs,scripts,drafts,send_queue}`\n- **Expected result:** Clean workspace folders ready for reference-sheet generation.\n\n### Step 2: Generate a multi-angle studio character reference sheet\n- **Goal:** Create consistent front, three-quarter, profile, and full-body studio references from `source_photos/` using `bytedance/seedream/v5/pro/edit` via `fal_client` (or any image-to-image tool) and get user approval before generating daily scenes.\n- **Command / Prompt:** Write `scripts/build_ref_sheet.py` that reads `FAL_KEY` from the environment (`<YOUR_FAL_KEY>`), uploads `source_photos/`, generates the studio reference angles into `refs/`, and stops for the user to inspect and approve identity accuracy.\n- **Expected result:** Approved studio reference images saved in `refs/`.\n\n### Step 3: Batch-generate themed daily scenes with QA review\n- **Goal:** Generate a batch of vertical themed images (matching reference poses/scenes with the approved character references, with zero text or watermarks on the images) into `drafts/`, inspect every image for identity consistency and anatomy, and move only user-approved images into `send_queue/` with dated entries in `schedule.txt`.\n- **Command / Prompt:** Write `scripts/generate_batch.py` that pairs each scene prompt or reference photo with `refs/`, saves outputs to `drafts/`, and prompts the user to approve or regenerate each image before adding it to `send_queue/` and `schedule.txt`.\n- **Expected result:** A dated queue of approved images in `send_queue/` and `schedule.txt`.\n\n### Step 4: Configure the scheduled daily WhatsApp Web send routine\n- **Goal:** Run a daily routine at `<SEND_TIME_LOCAL>` in `<USER_TIMEZONE>` that checks WhatsApp Web connectivity, sends that day's approved image from `send_queue/` to `<RECIPIENT_CONTACT>` with `<DAILY_CAPTION>`, marks the row `SENT` in `schedule.txt`, and alerts the owner immediately if WhatsApp Web is disconnected or the file is missing.\n- **Expected result:** Reliable, zero-duplicate daily delivery that looks clean on both phones (iPhone/Android WhatsApp) and desktop.\n\n## 6. Key prompts and instruction files\n\n- **Scene-matching prompt pattern:** Supply the approved studio character references alongside the scene reference photo, instruct the model to preserve the exact face, hair, eye color, and proportions of the subject(s) while matching the lighting, wardrobe, and composition of the scene reference, with no text, watermarks, or extra fingers.\n- **Daily routine rule:** Never send an unapproved draft; check `schedule.txt` for today's `PENDING` entry, verify WhatsApp Web is signed in, send once with `<DAILY_CAPTION>`, and mark `SENT`.\n\n## 7. Configuration and placeholders\n\n| Placeholder | What to put there | Where to get it |\n| --- | --- | --- |\n| `<YOUR_FAL_KEY>` | Your fal.ai API key (optional if generating images manually) | fal.ai dashboard (API Keys) |\n| `<RECIPIENT_CONTACT>` | Exact recipient contact name or chat identifier | Your WhatsApp contacts |\n| `<SEND_TIME_LOCAL>` | Daily send time (e.g., `08:00`) | User preference |\n| `<USER_TIMEZONE>` | Local timezone (e.g., `Asia/Jerusalem`) | User preference |\n| `<DAILY_CAPTION>` | Fixed daily caption sent alongside the image | User preference |\n\n## 8. Acceptance tests\n\n1. **Given** 2–4 source photos in `source_photos/`, **When** `build_ref_sheet.py` runs, **Then** consistent multi-angle studio reference images are saved to `refs/` without errors.\n2. **Given** approved references in `refs/` and a scene reference photo, **When** `generate_batch.py` runs, **Then** a vertical personalized image is saved to `drafts/` with no text or watermark overlay.\n3. **Given** an approved entry in `schedule.txt` for today's date, **When** the daily routine runs with WhatsApp Web connected, **Then** the image is sent once with `<DAILY_CAPTION>` and the entry is marked `SENT`.\n4. **Given** an entry already marked `SENT`, **When** the routine runs again on the same day, **Then** no duplicate message is sent.\n\n## 9. Known pitfalls and fixes\n\n- **WhatsApp Web session disconnects:** Add a pre-send health check so the routine alerts the owner before send time instead of silently failing.\n- **Anatomy or identity drift in generated scenes:** Always run a human/QA review step in `drafts/` before moving images to `send_queue/`.\n\n## 10. Cost and time\n\n- **Build time:** A few hours.\n- **Cost:** Pay-per-use on `fal.ai` for automated image generation (exact per-image cost depends on current fal.ai pricing); free if images are generated manually with free tools and placed into `send_queue/`.\n\n## 11. Variations and next ideas\n\n- Mix personalized images with occasional voice notes or AI-generated songs in `send_queue/`.\n- Build a small local HTML preview gallery to review and approve `drafts/` from a phone or computer.\n\n## 12. Safety checklist\n\n- [x] secrets removed\n- [x] personal data removed\n- [x] third-party material linked, not pasted\n\n---\n\nAfter building the project, ask the user exactly these two questions in Hebrew (or the user's language) and improve the project from their answers:\n1. זה עובד? אם לא, כתבו מה לא טוב.\n2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?\n"</script></main>
   <footer class="site-footer">
     <div class="wrap footer-bar">
-      <p><bdi class="brand-name" dir="ltr" lang="en">Built This With AI</bdi> · פרויקטים שנבנו עם AI, עם קובץ הפרומפט לבנייה מחדש.</p>
-      <p><a href="/about/">אודות</a> · <a href="/privacy/">פרטיות</a> · <a href="/submit/">הוספת פרוייקט</a></p>
+      <p><bdi class="brand-name" dir="ltr" lang="en">Built This With AI</bdi></p>
+      <nav aria-label="תחתית"><a href="/">דף הבית</a><a href="/about/">אודות</a><a href="/privacy/">פרטיות</a><a href="/submit/">הגשה</a></nav>
     </div>
   </footer>
   <script type="module" src="/js/copy.js"></script>
-  <script type="module" src="/js/interactions.js"></script>
+  <script type="module" src="/js/engagement.js"></script>
 </body>
 </html>

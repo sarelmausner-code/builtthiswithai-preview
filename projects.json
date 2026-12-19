@@ -1,25 +1,5 @@
 [
   {
-    "slug": "character-images",
-    "name": "דמות קבועה בכל תמונה",
-    "one_liner": "משחזרים סצנה מתמונת השראה עם אותה דמות, ואז בודקים ידיים, עיניים וגוף.",
-    "category": "יצירה ומדיה",
-    "models": [
-      "מודל יצירת תמונות"
-    ],
-    "tools": [
-      "תמונת השראה",
-      "נעילת זהות",
-      "רשימת בדיקה"
-    ],
-    "difficulty": "מתקדם",
-    "build_time": "יום ויותר",
-    "verification_status": "לא נבדק",
-    "credit_mode": "full_name",
-    "draft": false,
-    "path": "/projects/character-images/"
-  },
-  {
     "slug": "trip-maps",
     "name": "מפות טיול עם רשימת מקומות",
     "one_liner": "קישור אחד לטיול: רשימת מקומות בצד, וכל מקום נפתח בכרטיס האמיתי במפות.",
