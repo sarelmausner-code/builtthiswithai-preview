@@ -279,5 +279,27 @@
     "credit_mode": "display_name",
     "draft": false,
     "path": "/projects/voidstruck/"
+  },
+  {
+    "slug": "daily-whatsapp-surprise",
+    "name": "הפתעה יומית מתוזמנת בוואטסאפ עם תמונות מותאמות אישית",
+    "one_liner": "מערכת שמייצרת מראש סדרת תמונות מותאמות אישית, מעבירה בקרת איכות, ושולחת הפתעה יומית מתוזמנת בוואטסאפ בשעה קבועה.",
+    "category": "אוטומציה",
+    "difficulty": "מתקדם",
+    "build_time": "כמה שעות",
+    "models": [
+      "bytedance/seedream/v5/pro/edit (via fal.ai)",
+      "Grok Bot"
+    ],
+    "tools": [
+      "fal.ai (fal_client)",
+      "Python 3",
+      "WhatsApp Web",
+      "Grok Bot (Routines)"
+    ],
+    "verification_status": "לא נבדק",
+    "creator_name": "שראל מאוזנר",
+    "url": "https://builtthiswithai.com/projects/daily-whatsapp-surprise/",
+    "prompt_url": "https://builtthiswithai.com/projects/daily-whatsapp-surprise/replication.md"
   }
 ]

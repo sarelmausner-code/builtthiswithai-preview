@@ -7,6 +7,14 @@ export class ParseError extends Error {
 
 export function extractDocument(input) {
   const text = String(input).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const open = /```(?:markdown|md|yaml|yml)?[^\n]*\n([\s\S]*)/i.exec(text);
+  if (open) {
+    const rest = open[1].replace(/^\n/, "");
+    if (rest.trimStart().startsWith("---")) {
+      const closeIdx = rest.lastIndexOf("\n```");
+      if (closeIdx !== -1) return rest.slice(0, closeIdx).trimEnd() + "\n";
+    }
+  }
   const fence = /```(?:markdown|md|yaml|yml)?[^\n]*\n([\s\S]*?)```/gi;
   let match;
   while ((match = fence.exec(text))) {
