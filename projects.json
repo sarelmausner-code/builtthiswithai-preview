@@ -84,21 +84,31 @@
   },
   {
     "slug": "houseplant-manager",
-    "name": "מנהל צמחי הבית",
-    "one_liner": "מעקב אחרי השקיה וטיפול בצמחי הבית, במקום לזכור הכול בראש.",
+    "name": "דשבורד טיפול בצמחי בית",
+    "one_liner": "אתר אישי לצמחי הבית: מי צריך מים היום, מתי לדשן ולשטוף מלחים, עם סנכרון בין הטלפון למחשב",
     "category": "בית ומשפחה",
     "models": [
-      "Claude"
+      "Claude Opus 5.5"
     ],
     "tools": [
-      "Claude"
+      "Claude (צ'אט עם כלי קוד)",
+      "Claude Code",
+      "GitHub Pages",
+      "Firebase Realtime Database",
+      "Home Assistant",
+      "VirtualBox",
+      "Smart Life / Tuya",
+      "Google Fonts",
+      "Pillow",
+      "Playwright"
     ],
     "difficulty": "בינוני",
-    "build_time": "כמה שעות",
+    "build_time": "יום ויותר",
     "verification_status": "לא נבדק",
     "credit_mode": "full_name",
-    "draft": true,
-    "path": "/projects/houseplant-manager/"
+    "draft": false,
+    "path": "/projects/houseplant-manager/",
+    "creator": "שראל מאוזנר"
   },
   {
     "slug": "gym-together",
