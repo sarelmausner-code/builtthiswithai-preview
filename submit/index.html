@@ -37,7 +37,9 @@
             <button type="button" class="btn btn-small" data-copy-target="sharing-prompt">העתקת הפרומפט</button>
             <a class="btn secondary btn-small" href="/builtthiswithai-preview/sharing-prompt.txt" download="sharing-prompt.txt">הורדה</a>
           </div>
-          <pre id="prompt-view" dir="ltr" lang="en">You are documenting a project that was built with AI, so someone else can rebuild a functionally equivalent project from your output alone.
+          <details class="prompt-fold">
+            <summary>הצגת הפרומפט המלא</summary>
+            <pre id="prompt-view" dir="ltr" lang="en">You are documenting a project that was built with AI, so someone else can rebuild a functionally equivalent project from your output alone.
 
 The public site is called Built This With AI. Keep that name in English and do not translate it.
 
@@ -150,6 +152,7 @@ Then ask the person exactly these two questions, in their language, and nothing 
 2. What would you like to add or change so it fits you?
 In Hebrew: "1. זה עובד? אם לא, כתבו מה לא טוב." and "2. מה תרצו להוסיף או לשנות כדי שזה יתאים לכם?"
 When they answer, fix what is not right first, then make their changes, and return the full updated file again.</pre>
+          </details>
         </div>
       </li>
       <li>

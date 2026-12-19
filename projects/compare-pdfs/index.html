@@ -68,7 +68,9 @@
               <a class="btn secondary btn-small" href="/builtthiswithai-preview/projects/compare-pdfs/replication.md" download="compare-pdfs.md">הורדת קובץ פרומפט</a>
             </div>
           </div>
-          <div class="md" lang="en" dir="ltr"><h3>1. Goal and expected result</h3>
+          <details class="prompt-fold">
+            <summary>הצגת קובץ הפרומפט המלא</summary>
+            <div class="md" lang="en" dir="ltr"><h3>1. Goal and expected result</h3>
 <p>Build a single-file, 100% client-side PDF visual comparison tool inspired by Simon Willison's <code>compare-pdfs</code> (<code>https://tools.simonwillison.net/compare-pdfs</code>). The user selects or drags and drops two PDF files, and the app renders every page of both PDFs to HTML <code>&lt;canvas&gt;</code> elements using <code>PDF.js</code>, displaying Page N of PDF 1, Page N of PDF 2, and a third &quot;Differences&quot; canvas that highlights any changed pixels in bright red (or states &quot;No differences&quot; when pages are identical). All processing happens locally in the browser; no files ever leave the device.</p>
 <p>Success means a working static web app served locally that handles real multi-page PDFs cleanly on both desktop (16:9) and mobile (iPhone Safari, 390×844) with zero paid APIs.</p>
 <h3>2. Models and tools</h3>
@@ -107,6 +109,7 @@
 <ul><li>Add side-by-side text diff extraction using <code>page.getTextContent()</code> alongside visual diff.</li><li>Add a slider overlay mode to wipe between PDF 1 and PDF 2 on the same canvas.</li></ul>
 <h3>12. Safety checklist</h3>
 <ul><li>No API keys, tokens, or personal credentials anywhere in the code.</li><li>Uploaded PDFs are processed strictly in browser memory via <code>FileReader</code> / <code>ArrayBuffer</code> and never transmitted over the network.</li><li>Original concept and tool credited to Simon Willison (<code>https://simonwillison.net/2024/Jul/2/compare-pdfs/</code>).</li></ul></div>
+          </details>
         </section>
       </div>
     </div>

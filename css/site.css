@@ -232,14 +232,38 @@ textarea { min-height: 140px; resize: vertical; }
 }
 .share-teaser p { margin: 0; font-weight: 700; font-size: 1.15rem; max-width: 36rem; }
 .demo-launch { margin: 0 0 1.25rem; }
-.prompt-fold { margin-top: 0.4rem; }
-.prompt-fold summary {
+.prompt-fold {
+  margin-top: 0.85rem;
+  border: 1px solid var(--line);
+  background: #fafafa;
+}
+.prompt-fold > summary {
   cursor: pointer;
   font-weight: 700;
   min-height: 44px;
+  padding: 0.65rem 1rem;
+  list-style: none;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  user-select: none;
 }
+.prompt-fold > summary::-webkit-details-marker { display: none; }
+.prompt-fold > summary::after {
+  content: "להרחבה ▾";
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.prompt-fold[open] > summary { border-bottom: 1px solid var(--line); }
+.prompt-fold[open] > summary::after { content: "לכיווץ ▴"; }
+.prompt-fold > .md {
+  margin-top: 0;
+  padding: 0.8rem 1rem 1rem;
+  background: #fff;
+}
+.prompt-fold > pre { margin: 0; border: 0; }
 .prompt-source {
   max-height: 24rem;
   overflow: auto;

@@ -68,7 +68,9 @@
               <a class="btn secondary btn-small" href="/builtthiswithai-preview/projects/gpt-researcher/replication.md" download="gpt-researcher.md">הורדת קובץ פרומפט</a>
             </div>
           </div>
-          <div class="md" lang="en" dir="ltr"><h3>1. Goal and expected result</h3>
+          <details class="prompt-fold">
+            <summary>הצגת קובץ הפרומפט המלא</summary>
+            <div class="md" lang="en" dir="ltr"><h3>1. Goal and expected result</h3>
 <p>Run GPT Researcher from the public repository so that a question becomes a cited report. The README describes a planner that writes research questions and execution agents that gather sources, then a report. It also describes research over local documents and a deeper recursive mode.</p>
 <p>This file does not copy the project's code. Clone it and follow the Apache-2.0 terms: keep the license and attribution notices if you redistribute. Success means the server from the getting-started guide is up, and a report either appears or the app shows a clear configuration error. We did not run it. The card stays unverified.</p>
 <p>Official docs: https://docs.gptr.dev/docs/gpt-researcher/getting-started Repository: https://github.com/assafelovic/gpt-researcher</p>
@@ -124,6 +126,7 @@ python -m uvicorn main:app --reload</code></pre>
 <ul><li>Research a folder of documents you are allowed to read, with the web retriever turned off.</li><li>Skip deep research until a short report looks right.</li><li>The README points at a separate MCP server repository, <code>gptr-mcp</code>. It is a different project. Link to it instead of copying it.</li></ul>
 <h3>12. Safety checklist</h3>
 <ul><li>[x] secrets removed</li><li>[x] personal data removed</li><li>[x] third-party material linked, not pasted</li><li>[x] Apache-2.0 called out</li><li>[x] paid runs marked [CAUTION]</li><li>[x] README cost figures labeled as the project's claims</li></ul></div>
+          </details>
         </section>
       </div>
     </div>
