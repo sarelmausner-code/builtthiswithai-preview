@@ -126,7 +126,14 @@ function drawPreview() {
     for (const field of linkFields) {
       if (!card[`${field.key}_show`] || !card[field.key]) continue;
       const anchor = document.createElement("a");
-      anchor.href = field.key === "link_email" ? `mailto:${card[field.key]}` : card[field.key];
+      const rawHref = card[field.key];
+      if (field.key === "link_email") {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawHref)) continue;
+        anchor.href = `mailto:${rawHref}`;
+      } else {
+        if (!/^https?:\/\//i.test(rawHref)) continue;
+        anchor.href = rawHref;
+      }
       anchor.textContent = field.label;
       anchor.rel = "noopener noreferrer";
       anchor.target = "_blank";

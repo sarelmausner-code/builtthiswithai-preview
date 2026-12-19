@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סוף שבוע בתל אביב–יפו</title>
 <meta name="robots" content="noindex">
@@ -9,7 +10,7 @@
 <meta property="og:description" content="מפת טיול: 8 מקומות בתל אביב ויפו, שישי–שבת">
 <meta name="theme-color" content="#f08a24">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <style>
 :root { --content-dir: rtl; --bg: #fbf6ee; --card: #fff; --ink: #2b2118; --muted: #6b5a4a; --accent: #e8711c; --accent-d: #b85310; --tint: #fff1e3; --line: #eee3d4; --r: 14px;
   --font: -apple-system, "Segoe UI", Roboto, "Heebo", Arial, sans-serif; }
@@ -98,7 +99,7 @@ button, a { font: inherit; }
 <nav id="filters" aria-label="סינון"><div class="chips" id="dayChips"></div><div class="chips" id="catChips"></div></nav>
 <main id="mapwrap"><div id="map" role="region" aria-label="מפה"></div></main>
 <section id="listwrap"><ol id="list"></ol></section>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>
 const TRIP = {
   title: "סוף שבוע בתל אביב–יפו", subtitle: "שישי–שבת",
@@ -193,7 +194,7 @@ function applyPhoto(box, p) {
   im.onerror = () => {};
   im.src = ph.src;
   const cr = box.parentNode && box.parentNode.querySelector(".credit");
-  if (cr) cr.innerHTML = '<a href="' + esc(ph.page) + '" target="_blank" rel="noopener">' + T.credit + '</a>';
+  if (cr) cr.innerHTML = '<a href="' + esc(ph.page) + '" target="_blank" rel="noopener noreferrer">' + T.credit + '</a>';
 }
 async function loadPhotos() {
   await Promise.all(PLACES.map(async p => {
@@ -237,7 +238,7 @@ function renderList() {
           (p.hours ? '<span class="meta" style="display:block">' + T.hours + ': ' + esc(p.hours) + '</span>' : '') +
           (p.verified ? '' : '<span class="unv">' + T.unv + '</span>') +
           '</span></button>' +
-        '<a class="gmaps-link" href="' + esc(gmapsUrl(p)) + '" target="_blank" rel="noopener" aria-label="' + T.gmaps + ': ' + esc(p.name) + '">📍 ' + T.gmaps + '</a>' +
+        '<a class="gmaps-link" href="' + esc(gmapsUrl(p)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + T.gmaps + ': ' + esc(p.name) + '">📍 ' + T.gmaps + '</a>' +
         '</li>';
     }
   }
@@ -279,9 +280,9 @@ function popupHTML(p) {
     (p.hours ? '<div class="addr">' + T.hours + ': ' + esc(p.hours) + '</div>' : '') +
     (p.note ? '<div class="note" dir="auto">' + esc(p.note) + '</div>' : '') +
     (p.verified ? '' : '<div class="unv">' + T.unv + '</div>') +
-    '<div class="btns"><a class="gmaps-link" href="' + esc(gmapsUrl(p)) + '" target="_blank" rel="noopener">' + T.gmaps + '</a>' +
-    '<a class="sec" href="' + esc(appleUrl(p)) + '" target="_blank" rel="noopener">' + T.apple + '</a>' +
-    (p.url ? '<a class="sec" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + T.web + '</a>' : '') + '</div></div>';
+    '<div class="btns"><a class="gmaps-link" href="' + esc(gmapsUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + T.gmaps + '</a>' +
+    '<a class="sec" href="' + esc(appleUrl(p)) + '" target="_blank" rel="noopener noreferrer">' + T.apple + '</a>' +
+    (p.url ? '<a class="sec" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + T.web + '</a>' : '') + '</div></div>';
 }
 function initMap() {
   if (!hasL) { document.getElementById("map").innerHTML = '<div class="nomap">' + T.nomap + '</div>'; return; }
