@@ -31,6 +31,11 @@
       <h1>דמות קבועה בכל תמונה</h1>
       <p class="lede">משחזרים סצנה מתמונת השראה עם אותה דמות, ואז בודקים ידיים, עיניים וגוף.</p>
     </header>
+    <div class="like-row" data-project-slug="character-images">
+      <button type="button" class="like-btn" data-like-button aria-pressed="false" disabled>
+        <span class="like-heart" aria-hidden="true">♡</span><span class="like-label">לייק</span><span class="like-count" aria-live="polite">0</span>
+      </button>
+    </div>
     
     <div class="gallery" tabindex="0"><figure>
         <img src="/builtthiswithai-preview/images/character-pipeline.png" alt="איור להמחשה. שלושה שלבים: השראה, יצירת בסיס, ואותה דמות" width="1200" height="675">
@@ -174,6 +179,20 @@ raise SystemExit(0 if not errors else 1)</code></pre>
       </div>
     </div>
   </article>
+  <section class="wrap comments" data-comments data-project-slug="character-images" aria-labelledby="comments-title">
+    <h2 id="comments-title">הערות ותגובות <span class="comments-count">(<span data-comment-count>0</span>)</span></h2>
+    <p class="comments-intro">בניתם את הפרויקט? ספרו איך זה עבד אצלכם.</p>
+    <ol class="comment-list"></ol>
+    <p class="comments-empty">עדיין אין הערות על הפרויקט הזה. אפשר להיות הראשונים.</p>
+    <form class="comment-form" novalidate>
+      <h3>הוספת הערה</h3>
+      <label>שם<input name="author_name" type="text" required maxlength="60" autocomplete="nickname"></label>
+      <label>הערה<textarea name="body" required maxlength="1200" placeholder="איך עבד אצלך? טיפ, שינוי שעשית או שאלה..."></textarea></label>
+      <div class="hp-field" aria-hidden="true"><label>אתר<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn">שליחת הערה</button>
+      <p class="comment-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
   <aside class="wrap share-teaser">
     <p>בניתם משהו עם AI? רוצים לשתף? הגישו את הפרויקט בקלות</p>
     <a class="btn" href="/builtthiswithai-preview/submit/">הוספת פרוייקט</a>
@@ -186,5 +205,6 @@ raise SystemExit(0 if not errors else 1)</code></pre>
     </div>
   </footer>
   <script type="module" src="/builtthiswithai-preview/js/copy.js"></script>
+  <script type="module" src="/builtthiswithai-preview/js/engagement.js"></script>
 </body>
 </html>
