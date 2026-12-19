@@ -199,5 +199,111 @@
     "credit_mode": "display_name",
     "draft": false,
     "path": "/projects/laser-grid/"
+  },
+  {
+    "slug": "expense-tracker",
+    "name": "מעקב הוצאות ותקציב בקובץ אחד",
+    "one_liner": "מזינים הוצאות והכנסות, מגדירים תקציב חודשי עם התראה ב-80% ורואים גרף קטגוריות — הכול מקומי בדפדפן.",
+    "category": "כסף",
+    "difficulty": "קל",
+    "build_time": "עד שעה",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/expense-tracker/"
+  },
+  {
+    "slug": "techno-machine",
+    "name": "RACK-02 — מכונת טכנו וסיקוונסר בקובץ אחד",
+    "one_liner": "מכונת תופים וטכנו מודולרית שרצה בדפדפן בקובץ HTML אחד: לוחצים Play, מסובבים כפתורים או לוחצים Reroll ללופ חדש.",
+    "category": "יצירה ומדיה",
+    "difficulty": "מתקדם",
+    "build_time": "כמה שעות",
+    "models": [
+      "AI coding assistant"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Web Audio API"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/techno-machine/"
+  },
+  {
+    "slug": "koi-pond",
+    "name": "Koi Pond Garden — בריכת דגי קוי אינטראקטיבית",
+    "one_liner": "בריכת דגי קוי יפנית חיה ומרגיעה בקובץ HTML אחד: דגים ששוחים בטבעיות, עלים צפים, אדוות מים והאכלה בלחיצה.",
+    "category": "כיף ומשחקים",
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Canvas / Three.js",
+      "Web Audio API"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/koi-pond/"
+  },
+  {
+    "slug": "color-memory",
+    "name": "משחק זיכרון צבעים",
+    "one_liner": "מציגים לכם גוון צבע ל-2.5 שניות, ואז מנסים לשחזר אותו בדיוק מהזיכרון ומקבלים ציון דיוק מ-0 עד 100.",
+    "category": "כיף ומשחקים",
+    "difficulty": "קל",
+    "build_time": "עד שעה",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "Cursor",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/color-memory/"
+  },
+  {
+    "slug": "voidstruck",
+    "name": "Voidstruck — חקר גלקסיה ב-HTML אחד",
+    "one_liner": "משחק חקר חלל פרוצדורלי בקובץ HTML אחד: טסים בין מערכות שמש, נוחתים על כוכבי לכת, חוקרים עם ג׳טפק ומוצאים דרך הביתה.",
+    "category": "כיף ומשחקים",
+    "difficulty": "מתקדם",
+    "build_time": "יום ויותר",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "Claude Code",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Web Audio API"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/voidstruck/"
   }
 ]
