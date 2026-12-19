@@ -5,6 +5,7 @@ import {
   splitList,
   validateSubmission,
   buildPayload,
+  normalizeHttpUrl,
 } from "./lib/submission.js";
 import { categories, difficulties, buildTimes, linkFields } from "./lib/vocab.js";
 
@@ -60,7 +61,8 @@ function readCard() {
     creator_name: value("f-creator").trim(),
   };
   for (const field of linkFields) {
-    card[field.key] = document.querySelector(`[data-link="${field.key}"]`).value.trim();
+    const rawVal = document.querySelector(`[data-link="${field.key}"]`).value.trim();
+    card[field.key] = field.key === "link_email" ? rawVal : normalizeHttpUrl(rawVal);
     card[`${field.key}_show`] = document.querySelector(`[data-show="${field.key}"]`).checked;
   }
   return card;

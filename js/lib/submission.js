@@ -126,10 +126,20 @@ export function serializeProject(card, body) {
   return `---\n${front}\n---\n\n${prose}\n`;
 }
 
+export function normalizeHttpUrl(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+  if (/^https?:\/\//i.test(raw)) return raw;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) return raw;
+  return `https://${raw}`;
+}
+
 function validHttp(url) {
   try {
-    const parsed = new URL(url);
-    return parsed.protocol === "https:" || parsed.protocol === "http:";
+    const normalized = normalizeHttpUrl(url);
+    const parsed = new URL(normalized);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+    return parsed.hostname.includes(".") && !/\s/.test(normalized);
   } catch {
     return false;
   }
@@ -191,7 +201,11 @@ export function publishedCard(card, screenshots) {
     for (const field of linkFields) next[field.key] = "";
   } else {
     for (const field of linkFields) {
-      if (!next[`${field.key}_show`]) next[field.key] = "";
+      if (!next[`${field.key}_show`]) {
+        next[field.key] = "";
+      } else if (field.key !== "link_email" && next[field.key]) {
+        next[field.key] = normalizeHttpUrl(next[field.key]);
+      }
     }
   }
   return next;
