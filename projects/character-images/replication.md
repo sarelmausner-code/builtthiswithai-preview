@@ -24,7 +24,7 @@ screenshot_labels:
   - "איור להמחשה"
   - "איור להמחשה"
 credit_mode: "full_name"
-creator_name: "שראל מאוסנר"
+creator_name: "שראל מאוזנר"
 verification_status: "לא נבדק"
 verification_note: "את הקובץ לא הרצנו כאן. הסטטוס יתעדכן רק אחרי בדיקה."
 order: 1

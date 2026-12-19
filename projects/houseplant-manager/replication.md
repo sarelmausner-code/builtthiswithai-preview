@@ -18,7 +18,7 @@ screenshot_captions:
 screenshot_labels:
   - "איור להמחשה"
 credit_mode: "full_name"
-creator_name: "שראל מאוסנר"
+creator_name: "שראל מאוזנר"
 verification_status: "לא נבדק"
 verification_note: "טיוטה גנרית. את הקובץ לא הרצנו כאן."
 draft: true
