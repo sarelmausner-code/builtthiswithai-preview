@@ -563,3 +563,35 @@ legend { font-weight: 700; padding: 0 0.3rem; }
   .rating-summary { border-inline-start: 0; padding-inline-start: 0; width: 100%; font-size: 0.88rem; }
   .star-btn { min-width: 38px; min-height: 40px; font-size: 1.5rem; }
 }
+
+/* Project share buttons (WhatsApp, X, copy link) */
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: -0.8rem 0 1.4rem;
+}
+.share-label { font-weight: 700; color: var(--muted); margin-inline-end: 0.15rem; }
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.share-btn:hover { background: #f6f6f6; }
+.share-btn.is-copied { background: var(--ink); color: #fff; }
+@media (max-width: 719px) {
+  .share-row { gap: 0.5rem; margin-top: -0.6rem; }
+  .share-label { width: 100%; }
+  .share-btn { flex: 1 1 auto; padding: 0.4rem 0.7rem; }
+}

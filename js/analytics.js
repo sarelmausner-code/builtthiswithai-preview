@@ -64,3 +64,62 @@ document.addEventListener(
   },
   true
 );
+
+async function copyShareUrl(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "0";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  }
+}
+
+const shareTimers = new WeakMap();
+const shareLabels = new WeakMap();
+
+async function handleShareCopy(button) {
+  const url = button.getAttribute("data-share-url") || "";
+  if (!url) return;
+  const ok = await copyShareUrl(url);
+  if (!shareLabels.has(button)) shareLabels.set(button, button.textContent);
+  const original = shareLabels.get(button);
+  button.textContent = ok ? "הקישור הועתק" : "לא הצלחנו להעתיק";
+  button.classList.toggle("is-copied", ok);
+  window.clearTimeout(shareTimers.get(button));
+  shareTimers.set(
+    button,
+    window.setTimeout(() => {
+      button.textContent = original;
+      button.classList.remove("is-copied");
+    }, 1800)
+  );
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+  const shareEl = target.closest("[data-share-method]");
+  if (!shareEl) return;
+  const method = shareEl.getAttribute("data-share-method") || "";
+  if (method === "copy") handleShareCopy(shareEl);
+  gtag("event", "share_project", {
+    method,
+    project_slug: getProjectSlug(window.location.pathname),
+    page_path: window.location.pathname,
+  });
+});
