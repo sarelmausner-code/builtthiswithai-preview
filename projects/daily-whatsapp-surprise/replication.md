@@ -25,7 +25,7 @@ screenshot_captions:
 credit_mode: "full_name"
 creator_name: "Sarel Mausner"
 link_website: "https://builtthiswithai.com"
-verification_status: "לא נבדק"
+verification_status: "נבדק"
 ---
 
 ## 1. Goal and expected result
