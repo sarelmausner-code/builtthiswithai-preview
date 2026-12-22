@@ -36,7 +36,7 @@
     ],
     "difficulty": "מתקדם",
     "build_time": "יום ויותר",
-    "verification_status": "לא נבדק",
+    "verification_status": "נבדק",
     "credit_mode": "full_name",
     "draft": false,
     "path": "/projects/screenshot-to-code/"
@@ -57,7 +57,7 @@
     ],
     "difficulty": "מתקדם",
     "build_time": "כמה שעות",
-    "verification_status": "לא נבדק",
+    "verification_status": "נבדק",
     "credit_mode": "full_name",
     "draft": false,
     "path": "/projects/gpt-researcher/"

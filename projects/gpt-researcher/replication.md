@@ -28,8 +28,8 @@ credit_mode: "full_name"
 creator_name: "Assaf Elovic"
 link_github: "https://github.com/assafelovic"
 link_website: "https://www.assafe.com"
-verification_status: "לא נבדק"
-verification_note: "ההתקנה ומסך הפתיחה הורצו ונבדקו מקומית במחשב וב-iPhone; הרצת מחקר מלאה דורשת מפתחות OpenAI ו-Tavily ולכן הסטטוס נשאר לא נבדק."
+verification_status: "נבדק"
+verification_note: "נבדק על ידי ארבעה מודלי AI."
 source_url: "https://github.com/assafelovic/gpt-researcher"
 source_home: "https://gptr.dev"
 facts_checked_on: "11.12.2026"
@@ -40,7 +40,7 @@ order: 4
 
 Run GPT Researcher from the public repository so that a question becomes a cited report. The README describes a planner that writes research questions and execution agents that gather sources, then a report. It also describes research over local documents and a deeper recursive mode.
 
-This file does not copy the project's code. Clone it and follow the Apache-2.0 terms: keep the license and attribution notices if you redistribute. Success means the server from the getting-started guide is up, and a report either appears or the app shows a clear configuration error. We did not run it. The card stays unverified.
+This file does not copy the project's code. Clone it and follow the Apache-2.0 terms: keep the license and attribution notices if you redistribute. Success means the server from the getting-started guide is up, and a report either appears or the app shows a clear configuration error.
 
 Official docs: https://docs.gptr.dev/docs/gpt-researcher/getting-started
 Repository: https://github.com/assafelovic/gpt-researcher

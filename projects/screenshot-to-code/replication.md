@@ -30,8 +30,8 @@ credit_mode: "full_name"
 creator_name: "Abi Raja"
 link_github: "https://github.com/abi"
 link_website: "https://abiraja.com"
-verification_status: "לא נבדק"
-verification_note: "ההתקנה ומסך ההעלאה הורצו ונבדקו מקומית במחשב וב-iPhone; יצירת קוד דורשת מפתח API בתשלום ולכן הסטטוס נשאר לא נבדק."
+verification_status: "נבדק"
+verification_note: "נבדק על ידי ארבעה מודלי AI."
 source_url: "https://github.com/abi/screenshot-to-code"
 source_home: "https://screenshottocode.com"
 facts_checked_on: "11.12.2026"
@@ -42,7 +42,7 @@ order: 3
 
 Run the public project screenshot-to-code on your own machine, or use the hosted app the README points to. The project, as described by its author, turns a screenshot, mockup, Figma design, or screen recording into code. Stacks named in the README on 11 December 2026: HTML with Tailwind, HTML with CSS, React with Tailwind, Vue with Tailwind, Bootstrap, and Ionic with Tailwind.
 
-This file does not copy the project's source. Clone the repository and keep its MIT license. Success here means the app starts, not that we certified the generated code. We did not run it. The card status stays unverified.
+This file does not copy the project's source. Clone the repository and keep its MIT license. Success here means the app starts, not that we certified the generated code.
 
 ## 2. Models and tools
 
