@@ -428,5 +428,175 @@
     "credit_mode": "display_name",
     "draft": false,
     "path": "/projects/israel-city-map/"
+  },
+  {
+    "slug": "whiteboard",
+    "name": "לוח לבן: פתקים, חצים ומצגות",
+    "one_liner": "לוח אינסופי בדפדפן: פתקים, צורות, חצים שנצמדים וציור חופשי, עם מצב מצגת וייצוא לתמונה.",
+    "category": "פרודוקטיביות",
+    "difficulty": "מתקדם",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/whiteboard/"
+  },
+  {
+    "slug": "my-newspaper",
+    "name": "העיתון שלי: עיתון יומי לקורא אחד",
+    "one_liner": "ה־AI שלכם אוסף חדשות לפי מה שמעניין אתכם, והדף מעמד אותן כעיתון עם מזג אוויר וסודוקו.",
+    "category": "יצירה ומדיה",
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Open-Meteo",
+      "Wikipedia API"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/my-newspaper/"
+  },
+  {
+    "slug": "workout-points",
+    "name": "נקודה על אימון: יומן אימונים עם ניקוד",
+    "one_liner": "מקבלים נקודות על כל אימון, מאבדים קצת כשמפספסים, ורואים אילו שרירים עוד מחכים לתור.",
+    "category": "פרודוקטיביות",
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/workout-points/"
+  },
+  {
+    "slug": "fridge-cooking",
+    "name": "מה יש במקרר? תפריט ורשימת קניות",
+    "one_liner": "מסמנים מה יש בבית, רואים מה אפשר לבשל, ומקבלים תפריט שבועי ורשימת קניות מסודרת.",
+    "category": "בית ומשפחה",
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/fridge-cooking/"
+  },
+  {
+    "slug": "family-board",
+    "name": "הלוח של הבית: מסך משפחתי לטאבלט",
+    "one_liner": "טאבלט ישן במטבח מראה את השבוע, ארוחות, קניות ומשימות, ואפשר להוסיף מצילום של פתק.",
+    "category": "בית ומשפחה",
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Open-Meteo"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/family-board/"
+  },
+  {
+    "slug": "outfit-stylist",
+    "name": "מה ללבוש? סטייליסט מהארון שלכם",
+    "one_liner": "מצלמים את הבגדים האמיתיים שלכם, ומקבלים מהם לוקים לפי מזג האוויר, המקום והצבעים.",
+    "category": "בית ומשפחה",
+    "difficulty": "מתקדם",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "OpenCV.js",
+      "IndexedDB"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/outfit-stylist/"
+  },
+  {
+    "slug": "wedding-seating",
+    "name": "מי יושב איפה? אישורי הגעה והושבה",
+    "one_liner": "מדביקים את רשימת המוזמנים, אוספים תשובות בוואטסאפ, ומקבלים סידור הושבה שמכבד את הכללים שלכם.",
+    "category": "בית ומשפחה",
+    "difficulty": "מתקדם",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WhatsApp"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/wedding-seating/"
+  },
+  {
+    "slug": "football-analytics",
+    "name": "אחרי השריקה: ניתוח כדורגל",
+    "one_liner": "טבלאות, הפתעות וסיכויי ניצחון מתוך תוצאות אמיתיות: מונדיאל 2026 וחמש ליגות באירופה.",
+    "category": "כיף ומשחקים",
+    "difficulty": "מתקדם",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SVG",
+      "openfootball"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/football-analytics/"
   }
 ]
