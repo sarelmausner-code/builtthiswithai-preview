@@ -281,5 +281,110 @@
     "creator_name": "שראל מאוזנר",
     "url": "https://builtthiswithai.com/projects/daily-whatsapp-surprise/",
     "prompt_url": "https://builtthiswithai.com/projects/daily-whatsapp-surprise/replication.md"
+  },
+  {
+    "slug": "split-the-bill",
+    "name": "מי אכל מה? חלוקת חשבון במסעדה",
+    "one_liner": "מצלמים את הקבלה, מסמנים מי אכל כל מנה, ומקבלים כמה כל אחד משלם, כולל טיפ, עד האגורה.",
+    "category": "כסף",
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Tesseract.js"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/split-the-bill/"
+  },
+  {
+    "slug": "bored-kids",
+    "name": "משעמם לי! רעיונות לפעילויות לילדים",
+    "one_liner": "בוחרים גיל, זמן ומה יש בבית, ומקבלים פעילות עם הוראות קצרות וטיפ להורים.",
+    "category": "בית ומשפחה",
+    "difficulty": "קל",
+    "build_time": "עד שעה",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/bored-kids/"
+  },
+  {
+    "slug": "ambient-synth",
+    "name": "ערפל: סינתיסייזר אווירה בדפדפן",
+    "one_liner": "מחזיקים פד לאקורד, מחליקים על פס למלודיה, ומקליטים לופ. גם מי שלא מנגן נשמע טוב.",
+    "category": "יצירה ומדיה",
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Web Audio API"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/ambient-synth/"
+  },
+  {
+    "slug": "reeded-glass",
+    "name": "זכוכית מחורצת: אפקט לתמונות ולווידאו",
+    "one_liner": "מעלים תמונה או וידאו ורואים אותם דרך זכוכית מחורצת, עם שליטה מלאה והורדה כ-PNG.",
+    "category": "יצירה ומדיה",
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude",
+      "Gemini"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WebGL"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/reeded-glass/"
+  },
+  {
+    "slug": "raccoon-heist",
+    "name": "שוד הדביבון: משחק תלת-ממד בדפדפן",
+    "one_liner": "דביבון אחד, שלושה לילות, ופח גדול. אוספים שלל, מתחמקים מפנסים ומספיקים לפני הבוקר.",
+    "category": "כיף ומשחקים",
+    "difficulty": "מתקדם",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "JavaScript",
+      "Three.js",
+      "Web Audio API"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/raccoon-heist/"
   }
 ]
