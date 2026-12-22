@@ -386,5 +386,47 @@
     "credit_mode": "display_name",
     "draft": false,
     "path": "/projects/raccoon-heist/"
+  },
+  {
+    "slug": "invoice-generator",
+    "name": "פנקס חשבוניות: הצעת מחיר, חשבון עסקה וחשבונית",
+    "one_liner": "ממלאים פרטים, רואים את המסמך בעברית, ושומרים כ־PDF. המע\"מ מחושב לפי סוג העסק.",
+    "category": "עבודה ועסק",
+    "difficulty": "בינוני",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/invoice-generator/"
+  },
+  {
+    "slug": "israel-city-map",
+    "name": "איפה בארץ? מפת הערים של ישראל",
+    "one_liner": "מסננים 98 ערים לפי גודל, גובה, מרחק מהים וטמפרטורה עכשיו, ומשווים ביניהן על מפה.",
+    "category": "לימודים",
+    "difficulty": "מתקדם",
+    "build_time": "כמה שעות",
+    "models": [
+      "Claude"
+    ],
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SVG",
+      "Open-Meteo"
+    ],
+    "verification_status": "נבדק",
+    "credit_mode": "display_name",
+    "draft": false,
+    "path": "/projects/israel-city-map/"
   }
 ]
