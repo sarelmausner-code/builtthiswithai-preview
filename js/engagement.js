@@ -6,6 +6,7 @@ const LIKED_KEY = "btwai_liked_slugs";
 const RATINGS_KEY = "btwai_user_ratings";
 const LAST_POST_KEY = "btwai_last_comment_at";
 const COOLDOWN_MS = 15000;
+const MIN_SHOWN = 3;
 
 function store() {
   try {
@@ -154,8 +155,11 @@ async function initHome() {
     cl.textContent = " תגובות";
     com.append(ch, cn, cl);
 
-    row.append(like, rate, com);
-    body.append(row);
+    // Low numbers make a young site look empty, so each counter appears only from MIN_SHOWN up.
+    if ((likes.get(slug) || 0) >= MIN_SHOWN) row.append(like);
+    if (r.count >= MIN_SHOWN) row.append(rate);
+    if ((comments.get(slug) || 0) >= MIN_SHOWN) row.append(com);
+    if (row.children.length) body.append(row);
   }
 }
 

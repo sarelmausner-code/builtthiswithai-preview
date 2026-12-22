@@ -190,7 +190,7 @@ Tell the assistant this before step 1: infer sensible defaults, write all files,
 - **Goal:** Same data on every device.
 - **[CAUTION]** This creates a cloud database and stores your plant data in it. Anyone who knows both the URL and the house code can read and write it.
 - **Prompt:**
-  > Add optional sync with a Firebase Realtime Database over REST, with no SDK and no login. PUT the whole state {log, prev, fert, fprev, nod, moist, rooms, roomOf, wd, custom, hidden, updated} to <YOUR_FIREBASE_DB_URL>/h/<YOUR_HOUSE_CODE>.json, debounced. Listen with EventSource and apply only documents newer than my last push. If no house code is set, work offline.
+  > Add optional sync with a Firebase Realtime Database over REST, with no SDK and no login. PUT the whole state {log, prev, fert, fprev, nod, moist, rooms, roomOf, wd, custom, hidden, updated} to <YOUR_FIREBASE_DB_URL>/h/<YOUR_HOUSE_CODE>.json, debounced. Listen with EventSource and apply only documents newer than my last push. If no house code is set, work offline. Also give me these security rules to paste in the Firebase console, so the list of codes cannot be read and short codes are refused: {"rules": {".read": false, ".write": false, "h": {"$code": {".read": "$code.length >= 24", ".write": "$code.length >= 24"}}}}. Generate a random house code of at least 24 characters. It works like a password, so never put it in the page source or in a public repository.
 - **Expected result:** Watering on the phone shows on the computer within seconds.
 
 ### Step 11 (optional): Live soil sensors

@@ -10,6 +10,8 @@ const chips = [...document.querySelectorAll("[data-filter-category]")];
 const form = document.getElementById("filters");
 const modelRules = JSON.parse(document.getElementById("model-rules").textContent);
 
+const easy = document.getElementById("easy");
+
 let category = "";
 
 function matchesModel(models, selected) {
@@ -36,6 +38,7 @@ function apply() {
     card.hidden = !ok;
     if (ok) visible += 1;
   }
+  easy.setAttribute("aria-pressed", String(difficulty.value === "קל" && time.value === "עד שעה"));
   const filtering = Boolean(needle || category || model.value || difficulty.value || time.value);
   grid.classList.toggle("is-filtering", filtering);
   count.textContent = filtering ? `מוצגים ${visible} מתוך ${cards.length}` : count.dataset.base;
@@ -48,6 +51,12 @@ query.addEventListener("input", apply);
 model.addEventListener("change", apply);
 difficulty.addEventListener("change", apply);
 time.addEventListener("change", apply);
+easy.addEventListener("click", () => {
+  const on = easy.getAttribute("aria-pressed") !== "true";
+  difficulty.value = on ? "קל" : "";
+  time.value = on ? "עד שעה" : "";
+  apply();
+});
 chips.forEach((chip) => {
   chip.addEventListener("click", () => {
     category = chip.dataset.filterCategory || "";
