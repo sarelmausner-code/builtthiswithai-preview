@@ -25,7 +25,7 @@ screenshot_labels:
   - "צילום מסך אמיתי"
   - "צילום מסך אמיתי"
 credit_mode: "display_name"
-creator_name: "קהילת r/ClaudeAI"
+creator_name: "מחבר הפוסט ב-r/ClaudeAI"
 verification_status: "נבדק"
 verification_note: "נבנה מחדש ונבדק במחשב וב-iPhone (Safari)."
 source_url: "https://www.reddit.com/r/ClaudeAI/comments/1t5ui23/"

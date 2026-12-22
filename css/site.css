@@ -638,3 +638,6 @@ legend { font-weight: 700; padding: 0 0.3rem; }
   }
   body:has(.quick-prompt) .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 }
+
+/* Link to the creator's live version */
+.demo-launch .fine { margin-inline-start: 0.6rem; }

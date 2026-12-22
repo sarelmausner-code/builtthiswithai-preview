@@ -24,7 +24,7 @@ screenshot_labels:
   - "צילום מסך אמיתי"
   - "צילום מסך אמיתי"
 credit_mode: "display_name"
-creator_name: "קהילת r/SideProject"
+creator_name: "מחבר הפוסט ב-r/SideProject"
 verification_status: "נבדק"
 verification_note: "נבנה מחדש ונבדק במחשב וב-iPhone (Safari)."
 source_url: "https://www.reddit.com/r/SideProject/comments/1yg69el/i_made_a_singlefile_finance_tracker_no_login_no/"
