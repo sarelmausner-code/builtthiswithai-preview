@@ -12,6 +12,37 @@ function getProjectSlug(pathname) {
   return match ? match[1] : "";
 }
 
+const PENDING_KEY = "btwai_pending_events";
+
+function savePendingEvent(name, params) {
+  try {
+    const list = JSON.parse(sessionStorage.getItem(PENDING_KEY) || "[]");
+    list.push({ name, params, ts: Date.now() });
+    sessionStorage.setItem(PENDING_KEY, JSON.stringify(list));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function flushPendingEvents() {
+  let list = [];
+  try {
+    list = JSON.parse(sessionStorage.getItem(PENDING_KEY) || "[]");
+    sessionStorage.removeItem(PENDING_KEY);
+  } catch {
+    return;
+  }
+  if (!Array.isArray(list)) return;
+  for (const item of list) {
+    if (!item || typeof item.name !== "string") continue;
+    if (Date.now() - (item.ts || 0) > 60000) continue;
+    gtag("event", item.name, item.params || {});
+  }
+}
+
+flushPendingEvents();
+
 document.addEventListener("click", (event) => {
   const target = event.target instanceof Element ? event.target : null;
   if (!target) return;
@@ -30,17 +61,31 @@ document.addEventListener("click", (event) => {
   const cardLink = target.closest('a[href^="/projects/"]');
   if (cardLink) {
     const href = cardLink.getAttribute("href") || "";
-    gtag("event", "select_project", {
+    const params = {
       project_slug: getProjectSlug(href),
       link_url: href,
       page_path: window.location.pathname,
-    });
+    };
+    const opensNewTab =
+      event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+      (cardLink.target && cardLink.target !== "_self") || cardLink.hasAttribute("download");
+    if (opensNewTab || event.defaultPrevented) {
+      // Current page stays open, so the hit can be sent normally.
+      gtag("event", "select_project", params);
+      return;
+    }
+    // Same-tab navigation unloads this page before GA4 sends the queued hit,
+    // so remember the event and send it from the next page.
+    if (!savePendingEvent("select_project", params)) {
+      gtag("event", "select_project", params);
+    }
     return;
   }
 
-  const filterBtn = target.closest("[data-category], [data-filter]");
+  const filterBtn = target.closest("[data-filter-category], [data-category].chip, [data-filter]");
   if (filterBtn) {
     const category =
+      filterBtn.getAttribute("data-filter-category") ||
       filterBtn.getAttribute("data-category") ||
       filterBtn.getAttribute("data-filter") ||
       filterBtn.textContent.trim();
